@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — Zivowan</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: #f5f0e8;
+        color: #1a3a2a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 480px;
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a3a2a;
+        margin-bottom: 2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        border-radius: 50%;
+        background-color: #1a3a2a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon svg {
+        width: 40px;
+        height: 40px;
+        stroke: #f5f0e8;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: #1a3a2a;
+      }
+
+      p {
+        font-size: 1rem;
+        color: #4a6a5a;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .retry-button {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        background-color: #1a3a2a;
+        color: #f5f0e8;
+        font-size: 1rem;
+        font-weight: 500;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .retry-button:hover {
+        background-color: #2a5a3a;
+      }
+
+      .retry-button:active {
+        background-color: #0f2a1a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">Zivowan</div>
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <line x1="1" y1="1" x2="23" y2="23" />
+          <path
+            d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39"
+          />
+          <path
+            d="M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88"
+          />
+          <path
+            d="M8.53 16.11a6 6 0 0 1 6.95 0"
+          />
+          <line x1="12" y1="20" x2="12.01" y2="20" />
+        </svg>
+      </div>
+      <h1>You're offline</h1>
+      <p>Please check your internet connection and try again.</p>
+      <button class="retry-button" onclick="location.reload()">Retry</button>
+    </div>
+  </body>
+</html>

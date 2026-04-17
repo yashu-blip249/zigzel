@@ -1,0 +1,35 @@
+import { NextRequest } from "next/server";
+import { db } from "@/lib/db";
+import { requireAdmin } from "@/lib/auth";
+
+export async function GET(request: NextRequest) {
+  try {
+    await requireAdmin();
+    const url = request.nextUrl;
+    const page = Math.max(1, parseInt(url.searchParams.get("page") || "1"));
+    const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "20")));
+
+    const [reviews, total] = await Promise.all([
+      db.review.findMany({
+        include: {
+          user: { select: { id: true, name: true, email: true } },
+          product: { select: { id: true, title: true, slug: true } },
+        },
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      db.review.count(),
+    ]);
+
+    return Response.json({
+      reviews,
+      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    });
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === "Unauthorized") return Response.json({ error: "Unauthorized" }, { status: 401 });
+    if (error instanceof Error && error.message === "Forbidden") return Response.json({ error: "Forbidden" }, { status: 403 });
+    console.error("Admin reviews list error:", error);
+    return Response.json({ error: "Internal server error" }, { status: 500 });
+  }
+}

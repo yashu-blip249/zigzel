@@ -1,0 +1,777 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── AUTH ────────────────────────────────────────────────────
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  role          Role      @default(USER)
+  referralCode  String?   @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  orders          Order[]
+  reviews         Review[]
+  seller          Seller?
+  affiliate       Affiliate?
+  memberships     Membership[]
+  pushSubscriptions PushSubscription[]
+  emailSubscriber EmailSubscriber?
+  storeCredits    StoreCredit[]
+  referralsMade   Referral[]  @relation("referrer")
+  referralsReceived Referral? @relation("referred")
+  sellerApplications SellerApplication[]
+  wishlists       Wishlist[]
+  followedSellers SellerFollow[]
+  sentMessages    Message[]       @relation("sender")
+  receivedMessages Message[]      @relation("receiver")
+  disputes        Dispute[]
+  couponUsages    CouponUsage[]
+  recentlyViewed  RecentlyViewed[]
+
+  @@index([email])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─── PRODUCTS ────────────────────────────────────────────────
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?   @db.Text
+  icon        String?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  products    Product[]
+
+  @@index([slug])
+}
+
+model Product {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  title            String
+  shortDescription String        @db.VarChar(300)
+  description      Json
+  price            Int
+  compareAtPrice   Int?
+  previewImageKey  String
+  fileKey          String
+  fileName         String
+  fileSize         Int
+  fileType         String
+  categoryId       String
+  sellerId         String?
+  status           ProductStatus @default(DRAFT)
+  isFeatured       Boolean       @default(false)
+  membersOnly      Boolean       @default(false)
+  metaTitle        String?
+  metaDescription  String?
+  tags             String[]
+  downloadCount    Int           @default(0)
+  averageRating    Float         @default(0)
+  reviewCount      Int           @default(0)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  category       Category         @relation(fields: [categoryId], references: [id])
+  seller         Seller?          @relation(fields: [sellerId], references: [id])
+  reviews        Review[]
+  orderItems     OrderItem[]
+  bundleItems    BundleItem[]
+  pageViews      PageView[]
+  wishlists      Wishlist[]
+  collectionItems CollectionItem[]
+  recentlyViewed RecentlyViewed[]
+  flashSales     FlashSale[]
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([isFeatured])
+}
+
+// ─── ORDERS ──────────────────────────────────────────────────
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  REFUNDED
+  DISPUTED
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  userId                String
+  email                 String
+  totalAmount           Int
+  currency              String      @default("usd")
+  status                OrderStatus @default(PENDING)
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?     @unique
+  affiliateId           String?
+  storeCreditUsed       Int         @default(0)
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  user                User                  @relation(fields: [userId], references: [id])
+  items               OrderItem[]
+  downloadTokens      DownloadToken[]
+  affiliateConversion AffiliateConversion?
+  messages            Message[]
+  dispute             Dispute?
+
+  @@index([userId])
+  @@index([stripeSessionId])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String?
+  bundleId  String?
+  title     String
+  price     Int
+  quantity  Int     @default(1)
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id])
+  bundle  Bundle?  @relation(fields: [bundleId], references: [id])
+
+  @@index([orderId])
+}
+
+model DownloadToken {
+  id          String    @id @default(cuid())
+  orderId     String
+  productId   String
+  token       String    @unique
+  maxDownloads Int      @default(5)
+  downloadCount Int     @default(0)
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([token])
+}
+
+// ─── REVIEWS ─────────────────────────────────────────────────
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  userId    String
+  rating    Int
+  title     String?
+  body      String?  @db.Text
+  isVerified   Boolean @default(false)
+  helpfulCount Int     @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@unique([productId, userId])
+  @@index([productId])
+}
+
+// ─── SELLERS ─────────────────────────────────────────────────
+enum SellerStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+  REJECTED
+}
+
+model Seller {
+  id                       String       @id @default(cuid())
+  userId                   String       @unique
+  storeName                String       @unique
+  storeSlug                String       @unique
+  bio                      String?      @db.Text
+  avatarKey                String?
+  bannerKey                String?
+  websiteUrl               String?
+  stripeAccountId          String?      @unique
+  stripeOnboardingComplete Boolean      @default(false)
+  commissionRate           Float        @default(0.80)
+  status                   SellerStatus @default(PENDING)
+  totalRevenue             Int          @default(0)
+  totalSales               Int          @default(0)
+  payoutMethod             String?
+  taxId                    String?
+  country                  String?
+  createdAt                DateTime     @default(now())
+  updatedAt                DateTime     @updatedAt
+
+  user      User           @relation(fields: [userId], references: [id])
+  products  Product[]
+  payouts   SellerPayout[]
+  followers SellerFollow[]
+
+  @@index([storeSlug])
+  @@index([status])
+}
+
+model SellerPayout {
+  id               String   @id @default(cuid())
+  sellerId         String
+  amount           Int
+  currency         String   @default("usd")
+  stripeTransferId String?  @unique
+  status           String   @default("pending")
+  periodStart      DateTime
+  periodEnd        DateTime
+  createdAt        DateTime @default(now())
+
+  seller Seller @relation(fields: [sellerId], references: [id])
+
+  @@index([sellerId])
+}
+
+model SellerApplication {
+  id          String    @id @default(cuid())
+  userId      String
+  storeName   String
+  bio         String    @db.Text
+  sampleLinks String[]
+  reason      String    @db.Text
+  status      String    @default("pending")
+  reviewedAt  DateTime?
+  reviewedBy  String?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+// ─── AFFILIATES ──────────────────────────────────────────────
+model Affiliate {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  code             String   @unique
+  commissionRate   Float    @default(0.20)
+  totalClicks      Int      @default(0)
+  totalConversions Int      @default(0)
+  totalEarnings    Int      @default(0)
+  pendingPayout    Int      @default(0)
+  status           String   @default("active")
+  paypalEmail      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user        User                  @relation(fields: [userId], references: [id])
+  clicks      AffiliateClick[]
+  conversions AffiliateConversion[]
+}
+
+model AffiliateClick {
+  id          String   @id @default(cuid())
+  affiliateId String
+  productId   String?
+  ipAddress   String?
+  userAgent   String?  @db.Text
+  referrer    String?
+  landed      String
+  converted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  affiliate Affiliate @relation(fields: [affiliateId], references: [id])
+
+  @@index([affiliateId])
+  @@index([createdAt])
+}
+
+model AffiliateConversion {
+  id          String    @id @default(cuid())
+  affiliateId String
+  orderId     String    @unique
+  commission  Int
+  status      String    @default("pending")
+  paidAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  affiliate Affiliate @relation(fields: [affiliateId], references: [id])
+  order     Order     @relation(fields: [orderId], references: [id])
+
+  @@index([affiliateId])
+}
+
+// ─── REFERRALS ───────────────────────────────────────────────
+model Referral {
+  id          String    @id @default(cuid())
+  referrerId  String
+  referredId  String?   @unique
+  code        String    @unique
+  credit      Int       @default(0)
+  status      String    @default("pending")
+  convertedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  referrer User  @relation("referrer", fields: [referrerId], references: [id])
+  referred User? @relation("referred", fields: [referredId], references: [id])
+
+  @@index([referrerId])
+  @@index([code])
+}
+
+model StoreCredit {
+  id        String    @id @default(cuid())
+  userId    String
+  amount    Int
+  reason    String
+  expiresAt DateTime?
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+// ─── BUNDLES ─────────────────────────────────────────────────
+model Bundle {
+  id               String       @id @default(cuid())
+  slug             String       @unique
+  title            String
+  shortDescription String       @db.VarChar(300)
+  description      Json
+  price            Int
+  compareAtPrice   Int?
+  previewImageKey  String
+  isPublished      Boolean      @default(false)
+  isFeatured       Boolean      @default(false)
+  metaTitle        String?
+  metaDescription  String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  items      BundleItem[]
+  orderItems OrderItem[]
+}
+
+model BundleItem {
+  id        String @id @default(cuid())
+  bundleId  String
+  productId String
+
+  bundle  Bundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@unique([bundleId, productId])
+}
+
+// ─── MEMBERSHIPS ─────────────────────────────────────────────
+model MembershipPlan {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  description     String   @db.Text
+  price           Int
+  interval        String   @default("month")
+  stripePriceId   String   @unique
+  stripeProductId String
+  features        String[]
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  memberships Membership[]
+}
+
+model Membership {
+  id                   String   @id @default(cuid())
+  userId               String
+  planId               String
+  stripeSubscriptionId String   @unique
+  status               String
+  currentPeriodStart   DateTime
+  currentPeriodEnd     DateTime
+  cancelAtPeriodEnd    Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User           @relation(fields: [userId], references: [id])
+  plan MembershipPlan @relation(fields: [planId], references: [id])
+
+  @@index([userId])
+  @@index([stripeSubscriptionId])
+}
+
+// ─── EMAIL MARKETING ─────────────────────────────────────────
+model EmailSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  status         String    @default("pending")
+  source         String?
+  tags           String[]
+  userId         String?   @unique
+  confirmToken   String?   @unique
+  unsubToken     String?   @unique
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([email])
+  @@index([status])
+}
+
+model EmailCampaign {
+  id          String    @id @default(cuid())
+  subject     String
+  previewText String?
+  htmlContent String    @db.Text
+  status      String    @default("draft")
+  sentAt      DateTime?
+  sentCount   Int       @default(0)
+  openCount   Int       @default(0)
+  clickCount  Int       @default(0)
+  tags        String[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model EmailSequence {
+  id        String              @id @default(cuid())
+  name      String
+  trigger   String
+  isActive  Boolean             @default(true)
+  createdAt DateTime            @default(now())
+  steps     EmailSequenceStep[]
+}
+
+model EmailSequenceStep {
+  id          String @id @default(cuid())
+  sequenceId  String
+  delayDays   Int
+  subject     String
+  htmlContent String @db.Text
+
+  sequence EmailSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+
+  @@index([sequenceId])
+}
+
+// ─── PUSH NOTIFICATIONS ─────────────────────────────────────
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ─── WEBHOOKS ────────────────────────────────────────────────
+model WebhookEndpoint {
+  id           String   @id @default(cuid())
+  url          String
+  secret       String
+  events       String[]
+  isActive     Boolean  @default(true)
+  failureCount Int      @default(0)
+  lastCalledAt DateTime?
+  createdAt    DateTime @default(now())
+
+  deliveries WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id           String   @id @default(cuid())
+  endpointId   String
+  event        String
+  payload      Json
+  statusCode   Int?
+  responseBody String?  @db.Text
+  duration     Int?
+  success      Boolean  @default(false)
+  retryCount   Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId])
+  @@index([createdAt])
+}
+
+// ─── ANALYTICS ───────────────────────────────────────────────
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  productId String?
+  userId    String?
+  sessionId String?
+  country   String?
+  device    String?
+  referrer  String?
+  createdAt DateTime @default(now())
+
+  product Product? @relation(fields: [productId], references: [id])
+
+  @@index([path])
+  @@index([productId])
+  @@index([createdAt])
+}
+
+model RevenueSnapshot {
+  id        String   @id @default(cuid())
+  date      DateTime @unique
+  revenue   Int
+  orders    Int
+  newUsers  Int
+  downloads Int
+  createdAt DateTime @default(now())
+}
+
+model SearchQuery {
+  id          String   @id @default(cuid())
+  query       String
+  resultCount Int
+  userId      String?
+  createdAt   DateTime @default(now())
+
+  @@index([query])
+  @@index([createdAt])
+}
+
+// ─── WISHLISTS ───────────────────────────────────────────────
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+}
+
+// ─── SELLER FOLLOWS ──────────────────────────────────────────
+model SellerFollow {
+  id        String   @id @default(cuid())
+  userId    String
+  sellerId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seller Seller @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sellerId])
+  @@index([sellerId])
+}
+
+// ─── MESSAGING ───────────────────────────────────────────────
+model Message {
+  id         String    @id @default(cuid())
+  senderId   String
+  receiverId String
+  orderId    String?
+  subject    String
+  body       String    @db.Text
+  isRead     Boolean   @default(false)
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  sender   User   @relation("sender", fields: [senderId], references: [id])
+  receiver User   @relation("receiver", fields: [receiverId], references: [id])
+  order    Order? @relation(fields: [orderId], references: [id])
+
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+// ─── COUPONS ─────────────────────────────────────────────────
+model Coupon {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  type            String    @default("percentage")
+  value           Int
+  minOrderAmount  Int?
+  maxUses         Int?
+  usedCount       Int       @default(0)
+  sellerId        String?
+  productId       String?
+  isActive        Boolean   @default(true)
+  startsAt        DateTime  @default(now())
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  usages CouponUsage[]
+
+  @@index([code])
+}
+
+model CouponUsage {
+  id       String   @id @default(cuid())
+  couponId String
+  userId   String
+  orderId  String
+  discount Int
+  usedAt   DateTime @default(now())
+
+  coupon Coupon @relation(fields: [couponId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([couponId, userId])
+}
+
+// ─── DISPUTES ────────────────────────────────────────────────
+model Dispute {
+  id          String    @id @default(cuid())
+  orderId     String    @unique
+  userId      String
+  reason      String
+  description String    @db.Text
+  status      String    @default("open")
+  resolution  String?   @db.Text
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+
+  @@index([status])
+}
+
+// ─── COLLECTIONS (curated lists like Etsy) ───────────────────
+model Collection {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String?  @db.Text
+  coverImage  String?
+  isPublished Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items CollectionItem[]
+}
+
+model CollectionItem {
+  id           String @id @default(cuid())
+  collectionId String
+  productId    String
+  sortOrder    Int    @default(0)
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product    Product    @relation(fields: [productId], references: [id])
+
+  @@unique([collectionId, productId])
+}
+
+// ─── RECENTLY VIEWED ─────────────────────────────────────────
+model RecentlyViewed {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  viewedAt  DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, viewedAt])
+}
+
+// ─── FLASH SALES ─────────────────────────────────────────────
+model FlashSale {
+  id          String   @id @default(cuid())
+  productId   String
+  salePrice   Int
+  startsAt    DateTime
+  endsAt      DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([startsAt, endsAt])
+}
+
+// ─── GIFT CARDS ──────────────────────────────────────────────
+model GiftCard {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  initialAmount Int
+  balance       Int
+  purchasedBy   String?
+  recipientEmail String?
+  message       String?
+  isActive      Boolean   @default(true)
+  redeemedAt    DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([code])
+}

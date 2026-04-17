@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+
+export function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  async function handleSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email) return;
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) {
+        setSubscribed(true);
+        setEmail("");
+      }
+    } catch {}
+  }
+
+  return (
+    <footer className="bg-slate-950 text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+          {/* Brand + Newsletter */}
+          <div className="col-span-2">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="h-7 w-7 rounded-md bg-white/10 flex items-center justify-center">
+                <span className="text-white font-bold text-xs tracking-tighter">ZW</span>
+              </div>
+              <span className="text-base font-bold tracking-tight">Zivowan</span>
+            </div>
+            <p className="text-slate-400 text-xs leading-relaxed max-w-xs mb-4">
+              Premium digital wellness products. Trusted by thousands of health professionals worldwide.
+            </p>
+            {/* Inline newsletter */}
+            {subscribed ? (
+              <p className="text-emerald-400 text-xs font-medium">Subscribed! Check your email.</p>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex gap-1.5 max-w-xs">
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-white/5 border border-white/10 rounded-md px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500/50"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-colors shrink-0"
+                >
+                  Subscribe
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* About / Shop */}
+          <div>
+            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Shop</h4>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/shop" className="text-slate-400 hover:text-white transition-colors">All Products</Link></li>
+              <li><Link href="/shop?sort=featured" className="text-slate-400 hover:text-white transition-colors">Featured</Link></li>
+              <li><Link href="/deals" className="text-slate-400 hover:text-white transition-colors">Deals</Link></li>
+              <li><Link href="/shop?category=bundles" className="text-slate-400 hover:text-white transition-colors">Bundles</Link></li>
+              <li><Link href="/membership" className="text-slate-400 hover:text-white transition-colors">Membership</Link></li>
+            </ul>
+          </div>
+
+          {/* Sell */}
+          <div>
+            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Sell</h4>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/sell" className="text-slate-400 hover:text-white transition-colors">Start Selling</Link></li>
+              <li><Link href="/sell/apply" className="text-slate-400 hover:text-white transition-colors">Apply as Creator</Link></li>
+              <li><Link href="/affiliates" className="text-slate-400 hover:text-white transition-colors">Affiliates</Link></li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Support</h4>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/contact" className="text-slate-400 hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/about" className="text-slate-400 hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="text-slate-400 hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link href="/refunds" className="text-slate-400 hover:text-white transition-colors">Refund Policy</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="border-t border-white/5 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p className="text-slate-500 text-[11px]">
+            &copy; {new Date().getFullYear()} Zivowan Inc. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            <span className="text-slate-600 text-[11px]">Payments via</span>
+            <div className="flex items-center gap-2 text-slate-400">
+              <span className="text-[10px] font-bold tracking-wider border border-slate-700 rounded px-1.5 py-0.5">VISA</span>
+              <span className="text-[10px] font-bold tracking-wider border border-slate-700 rounded px-1.5 py-0.5">MC</span>
+              <span className="text-[10px] font-bold tracking-wider border border-slate-700 rounded px-1.5 py-0.5">AMEX</span>
+              <span className="text-[10px] font-bold tracking-wider border border-slate-700 rounded px-1.5 py-0.5">STRIPE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
