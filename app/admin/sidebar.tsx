@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard, Package, FolderTree, ShoppingBag, Star, Store, Link2, Mail,
   Boxes, CreditCard, Webhook, Plug, Ticket, ShieldAlert, Layers, Zap, Gift,
-  ArrowLeft, ChevronRight, Menu, X,
+  ArrowLeft, ChevronRight, Menu, X, Upload,
 } from "lucide-react";
 
 const navGroups = [
@@ -21,6 +21,7 @@ const navGroups = [
     title: "Catalog",
     items: [
       { label: "Products", href: "/admin/products", icon: Package },
+      { label: "Bulk Import", href: "/admin/products/bulk", icon: Upload },
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Bundles", href: "/admin/bundles", icon: Boxes },
       { label: "Collections", href: "/admin/collections", icon: Layers },
