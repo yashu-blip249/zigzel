@@ -17,7 +17,7 @@ export default async function DashboardLayout({
   return (
     <div className="flex min-h-screen bg-gray-50">
       <DashboardSidebar user={session.user} />
-      <main className="flex-1 p-6 lg:p-8 ml-64">{children}</main>
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 lg:ml-64">{children}</main>
     </div>
   );
 }

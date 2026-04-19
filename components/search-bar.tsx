@@ -93,7 +93,7 @@ export function SearchBar({ onClose }: { onClose?: () => void }) {
             </Link>
           ))}
           <Link
-            href={`/shop?q=${encodeURIComponent(query)}`}
+            href={`/search?q=${encodeURIComponent(query)}`}
             className="block p-3 text-center text-sm font-medium text-emerald-900 hover:bg-gray-50 border-t"
             onClick={() => { setOpen(false); onClose?.(); }}
           >

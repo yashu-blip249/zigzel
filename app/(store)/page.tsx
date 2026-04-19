@@ -208,20 +208,18 @@ export default async function HomePage() {
                 <span className="text-slate-500 text-xs">Free instant delivery on all products</span>
               </div>
             </div>
-            <div className="flex items-center gap-6 text-center shrink-0">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 text-center shrink-0 w-full sm:w-auto">
               <div>
-                <p className="text-2xl font-bold text-white">30+</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Products</p>
+                <p className="text-xl sm:text-2xl font-bold text-white">30+</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Products</p>
               </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-white">50k+</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Downloads</p>
+              <div className="border-l border-white/10 pl-4 sm:pl-0 sm:border-0">
+                <p className="text-xl sm:text-2xl font-bold text-white">50k+</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Downloads</p>
               </div>
-              <div className="h-8 w-px bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-white">4,800+</p>
-                <p className="text-[11px] text-slate-500 uppercase tracking-wider">Therapists</p>
+              <div className="border-l border-white/10 pl-4 sm:pl-0 sm:border-0">
+                <p className="text-xl sm:text-2xl font-bold text-white">4,800+</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Therapists</p>
               </div>
             </div>
           </div>

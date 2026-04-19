@@ -123,3 +123,157 @@ export async function sendDunningEmail(email: string) {
     `,
   });
 }
+
+export async function sendDownloadReadyEmail(email: string, productTitle: string, downloadUrl: string) {
+  await sendEmail({
+    to: email,
+    subject: "Your Download is Ready!",
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Your Download is Ready</h2>
+      <p style="color:#333;line-height:1.6;">Great news! <strong>${productTitle}</strong> is ready for you to download. Click the button below to get your file.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${downloadUrl}" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">Download Now</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendRefundConfirmationEmail(email: string, orderId: string, amount: number) {
+  const formatted = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount / 100);
+  await sendEmail({
+    to: email,
+    subject: `Refund Processed - ${orderId}`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Refund Processed</h2>
+      <p style="color:#333;line-height:1.6;">Your refund of <strong>${formatted}</strong> for order <strong>${orderId}</strong> has been processed. Please allow 5-10 business days for the funds to appear in your account.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/orders/${orderId}" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Order</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendDisputeOpenedEmail(email: string, disputeId: string, productTitle: string) {
+  await sendEmail({
+    to: email,
+    subject: `Dispute Received - ${disputeId}`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Dispute Received</h2>
+      <p style="color:#333;line-height:1.6;">We've received your dispute <strong>${disputeId}</strong> regarding <strong>${productTitle}</strong>. Our team will review it and get back to you within 48 hours.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/disputes/${disputeId}" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Dispute</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendDisputeResolvedEmail(email: string, disputeId: string, resolution: string) {
+  await sendEmail({
+    to: email,
+    subject: `Dispute Resolved - ${disputeId}`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Dispute Resolved</h2>
+      <p style="color:#333;line-height:1.6;">Your dispute <strong>${disputeId}</strong> has been resolved.</p>
+      <p style="color:#333;line-height:1.6;"><strong>Resolution:</strong> ${resolution}</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/disputes/${disputeId}" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Details</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendPasswordResetEmail(email: string, resetToken: string) {
+  await sendEmail({
+    to: email,
+    subject: "Reset Your Password",
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Reset Your Password</h2>
+      <p style="color:#333;line-height:1.6;">We received a request to reset your password. Click the button below to create a new password. This link will expire in 1 hour.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/reset-password?token=${resetToken}" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">Reset Password</a>
+      </div>
+      <p style="color:#666;font-size:13px;line-height:1.6;">If you didn't request this, you can safely ignore this email.</p>
+    `,
+  });
+}
+
+export async function sendPayoutSentEmail(email: string, amount: number, payoutMethod: string) {
+  const formatted = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount / 100);
+  await sendEmail({
+    to: email,
+    subject: "Payout Sent!",
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Payout Sent</h2>
+      <p style="color:#333;line-height:1.6;">Your payout of <strong>${formatted}</strong> has been sent via <strong>${payoutMethod}</strong>. Please allow 2-5 business days for processing.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/payouts" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Payouts</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendReviewResponseEmail(email: string, productTitle: string, sellerName: string) {
+  await sendEmail({
+    to: email,
+    subject: `${sellerName} responded to your review`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Seller Responded to Your Review</h2>
+      <p style="color:#333;line-height:1.6;"><strong>${sellerName}</strong> has responded to your review on <strong>${productTitle}</strong>. Check it out below.</p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/shop" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Response</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendMembershipWelcomeEmail(email: string, planName: string) {
+  await sendEmail({
+    to: email,
+    subject: `Welcome to ${planName}!`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">Welcome to ${planName}!</h2>
+      <p style="color:#333;line-height:1.6;">Thank you for subscribing. As a member, you now have access to:</p>
+      <ul style="color:#333;line-height:1.8;">
+        <li>Exclusive member-only resources</li>
+        <li>Early access to new products</li>
+        <li>Member discounts on all purchases</li>
+        <li>Priority customer support</li>
+      </ul>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/membership" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">Explore Your Benefits</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendAffiliateApprovedEmail(email: string, affiliateCode: string) {
+  await sendEmail({
+    to: email,
+    subject: "You're an Affiliate!",
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">You're an Affiliate!</h2>
+      <p style="color:#333;line-height:1.6;">Congratulations! You've been approved as a Zivowan affiliate. Share your unique referral code with others and earn commissions on every sale.</p>
+      <p style="color:#333;line-height:1.6;">Your referral code: <strong style="font-size:18px;color:#1A3A2A;">${affiliateCode}</strong></p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/affiliate" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">View Affiliate Dashboard</a>
+      </div>
+    `,
+  });
+}
+
+export async function sendGiftCardEmail(recipientEmail: string, senderName: string, amount: number, code: string, message?: string) {
+  const formatted = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount / 100);
+  await sendEmail({
+    to: recipientEmail,
+    subject: `You received a ${formatted} gift card!`,
+    html: `
+      <h2 style="color:#1A3A2A;margin-top:0;">You Received a Gift Card!</h2>
+      <p style="color:#333;line-height:1.6;"><strong>${senderName}</strong> sent you a <strong>${formatted}</strong> Zivowan gift card.</p>
+      ${message ? `<p style="color:#333;line-height:1.6;background:#F5F0E8;padding:16px;border-radius:8px;font-style:italic;">"${message}"</p>` : ""}
+      <p style="color:#333;line-height:1.6;">Your redemption code: <strong style="font-size:18px;color:#1A3A2A;">${code}</strong></p>
+      <div style="text-align:center;margin:30px 0;">
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL}/shop" style="background:#1A3A2A;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;">Redeem Now</a>
+      </div>
+    `,
+  });
+}

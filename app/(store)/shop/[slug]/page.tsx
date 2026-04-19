@@ -108,16 +108,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center gap-1.5 text-sm text-slate-400">
-          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <Link href={`/shop?category=${product.category.slug}`} className="hover:text-slate-900 transition-colors">{product.category.name}</Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span className="text-slate-700 truncate max-w-[200px]">{product.title}</span>
+        <nav className="mb-6 sm:mb-8 flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 overflow-x-auto scrollbar-hide">
+          <Link href="/" className="hover:text-slate-900 transition-colors shrink-0">Home</Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+          <Link href={`/shop?category=${product.category.slug}`} className="hover:text-slate-900 transition-colors shrink-0">{product.category.name}</Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+          <span className="text-slate-700 truncate max-w-[150px] sm:max-w-[200px]">{product.title}</span>
         </nav>
 
         {/* Main grid */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-2">
           {/* Left — Image */}
           <div className="space-y-4">
             <div className="relative aspect-square overflow-hidden rounded-3xl bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center group">
@@ -247,7 +247,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         {/* Reviews */}
         <section className="mt-20">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
             <h2 className="text-2xl font-bold text-slate-900">Customer Reviews</h2>
             {product.averageRating > 0 && (
               <div className="flex items-center gap-2">
@@ -257,7 +257,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   ))}
                 </div>
                 <span className="text-lg font-bold text-slate-900">{product.averageRating.toFixed(1)}</span>
-                <span className="text-slate-400">based on {product.reviewCount} reviews</span>
+                <span className="text-slate-400 hidden sm:inline">based on {product.reviewCount} reviews</span>
+                <span className="text-slate-400 sm:hidden">({product.reviewCount})</span>
               </div>
             )}
           </div>

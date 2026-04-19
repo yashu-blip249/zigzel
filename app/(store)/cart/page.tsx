@@ -146,8 +146,8 @@ export default function CartPage() {
               className="premium-card rounded-2xl bg-white overflow-hidden"
               style={{ animationDelay: `${index * 0.05}s` }}
             >
-              <div className="flex items-center gap-5 p-5">
-                <div className="h-20 w-20 shrink-0 rounded-xl overflow-hidden">
+              <div className="flex items-start sm:items-center gap-3 sm:gap-5 p-4 sm:p-5">
+                <div className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 rounded-xl overflow-hidden">
                   <ProductImage
                     category={item.type === "bundle" ? "templates" : "nutrition"}
                     title={item.title}
@@ -157,13 +157,22 @@ export default function CartPage() {
                 <div className="flex-1 min-w-0">
                   <Link
                     href={item.type === "bundle" ? `/shop/bundles/${item.slug}` : `/shop/${item.slug}`}
-                    className="font-semibold text-slate-900 hover:text-amber-600 transition-colors"
+                    className="font-semibold text-sm sm:text-base text-slate-900 hover:text-amber-600 transition-colors line-clamp-2"
                   >
                     {item.title}
                   </Link>
                   <p className="mt-0.5 text-xs font-medium text-slate-400 uppercase tracking-wide">{item.type}</p>
+                  <div className="mt-1.5 flex items-center justify-between sm:hidden">
+                    <p className="text-base font-bold text-slate-900">{formatPrice(item.price)}</p>
+                    <button
+                      onClick={() => removeItem(item.id)}
+                      className="text-xs font-medium text-slate-400 hover:text-red-500 transition-colors"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
-                <div className="text-right shrink-0">
+                <div className="text-right shrink-0 hidden sm:block">
                   <p className="text-lg font-bold text-slate-900">{formatPrice(item.price)}</p>
                   <button
                     onClick={() => removeItem(item.id)}

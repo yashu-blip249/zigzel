@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="bg-slate-950 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           {/* Brand + Newsletter */}
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-3">
@@ -84,12 +84,21 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Resources */}
           <div>
-            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Support</h4>
+            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Resources</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/contact" className="text-slate-400 hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link href="/about" className="text-slate-400 hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/blog" className="text-slate-400 hover:text-white transition-colors">Blog</Link></li>
+              <li><Link href="/help" className="text-slate-400 hover:text-white transition-colors">Help Center</Link></li>
+              <li><Link href="/about" className="text-slate-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/contact" className="text-slate-400 hover:text-white transition-colors">Contact</Link></li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-3">Legal</h4>
+            <ul className="space-y-2 text-xs">
               <li><Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-slate-400 hover:text-white transition-colors">Terms of Service</Link></li>
               <li><Link href="/refunds" className="text-slate-400 hover:text-white transition-colors">Refund Policy</Link></li>
