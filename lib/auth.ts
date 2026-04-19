@@ -3,6 +3,7 @@ import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/lib/db";
+import bcryptjs from "bcryptjs";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
@@ -11,26 +12,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
-    // Dev login — sign in with just an email (no password needed)
     Credentials({
       name: "Email",
       credentials: {
         email: { label: "Email", type: "email", placeholder: "admin@zivowan.com" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
         const email = credentials?.email as string;
-        if (!email) return null;
+        const password = credentials?.password as string;
+        if (!email || !password) return null;
 
-        let user = await db.user.findUnique({ where: { email } });
-        if (!user) {
-          user = await db.user.create({
-            data: {
-              email,
-              name: email.split("@")[0],
-              referralCode: generateReferralCode(),
-            },
-          });
-        }
+        const user = await db.user.findUnique({ where: { email } });
+        if (!user || !user.password) return null;
+
+        const isValid = await bcryptjs.compare(password, user.password);
+        if (!isValid) return null;
+
         return { id: user.id, email: user.email, name: user.name, image: user.image };
       },
     }),

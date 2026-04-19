@@ -15,6 +15,7 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/cart-store";
+import { NotificationBell } from "@/components/notification-bell";
 
 const categories = [
   { label: "All Products", href: "/shop" },
@@ -145,6 +146,8 @@ export function Header() {
                 </Button>
               </div>
             )}
+
+            {session?.user && <NotificationBell />}
 
             <Link
               href="/cart"

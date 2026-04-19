@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import { useCartStore, type CartItem } from "@/lib/cart-store";
+import { useToast } from "@/lib/use-toast";
 import { Button } from "@/components/ui/button";
 
 export function AddToCartButton({ item }: { item: CartItem }) {
   const { items, addItem } = useCartStore();
+  const { addToast } = useToast();
   const [added, setAdded] = useState(false);
   const isInCart = items.some((i) => i.id === item.id && i.type === item.type);
 
   function handleAdd() {
     addItem(item);
     setAdded(true);
+    addToast({ title: "Added to cart", description: item.title, variant: "success" });
     setTimeout(() => setAdded(false), 2500);
   }
 

@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { Star, Download, FileText, Shield, Clock, Heart, Share2, ChevronRight, CheckCircle } from "lucide-react";
 import { AddToCartButton } from "./add-to-cart-button";
 import { WishlistButton } from "./wishlist-button";
+import { ReviewForm } from "./review-form";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -261,6 +262,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <span className="text-slate-400 sm:hidden">({product.reviewCount})</span>
               </div>
             )}
+          </div>
+
+          <div className="mb-8">
+            <ReviewForm productId={product.id} isLoggedIn={!!session?.user} />
           </div>
 
           {product.reviews.length === 0 ? (

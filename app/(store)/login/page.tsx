@@ -2,21 +2,40 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-export default function LoginPage() {
-  const [email, setEmail] = useState("admin@zivowan.com");
+function LoginForm() {
+  const searchParams = useSearchParams();
+  const registered = searchParams.get("registered");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleEmailLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || !password) return;
     setLoading(true);
-    await signIn("credentials", { email, callbackUrl: "/admin" });
+    setError("");
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+      callbackUrl: "/admin",
+    });
+    if (result?.error) {
+      setError("Invalid email or password.");
+      setLoading(false);
+    } else if (result?.url) {
+      window.location.href = result.url;
+    }
   }
 
   return (
@@ -49,6 +68,18 @@ export default function LoginPage() {
               </p>
             </div>
 
+            {registered && (
+              <div className="mt-4 rounded-lg bg-green-50 border border-green-200 p-3 text-sm text-green-700 text-center">
+                Account created successfully. Please sign in.
+              </div>
+            )}
+
+            {error && (
+              <div className="mt-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700 text-center">
+                {error}
+              </div>
+            )}
+
             {/* Email login */}
             <form onSubmit={handleEmailLogin} className="mt-8 space-y-4">
               <div className="space-y-2">
@@ -59,6 +90,23 @@ export default function LoginPage() {
                   placeholder="you@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="rounded-xl h-12"
+                />
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password" className="text-sm font-medium text-slate-700">Password</Label>
+                  <Link href="/forgot-password" className="text-xs text-amber-600 hover:text-amber-700 transition-colors">
+                    Forgot password?
+                  </Link>
+                </div>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   required
                   className="rounded-xl h-12"
                 />
@@ -96,8 +144,16 @@ export default function LoginPage() {
               Continue with Google
             </Button>
 
+            {/* Sign up link */}
+            <p className="mt-6 text-center text-sm text-slate-500">
+              Don&apos;t have an account?{" "}
+              <Link href="/signup" className="font-semibold text-amber-600 hover:text-amber-700 transition-colors">
+                Sign up
+              </Link>
+            </p>
+
             {/* Social proof */}
-            <div className="mt-8 text-center">
+            <div className="mt-6 text-center">
               <div className="flex items-center justify-center gap-1 mb-1.5">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <svg key={s} className="h-3.5 w-3.5 text-amber-400 fill-amber-400" viewBox="0 0 20 20">
@@ -119,5 +175,13 @@ export default function LoginPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="flex min-h-[calc(100vh-200px)] items-center justify-center">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

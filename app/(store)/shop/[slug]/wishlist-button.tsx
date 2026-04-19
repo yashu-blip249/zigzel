@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
+import { useToast } from "@/lib/use-toast";
 
 export function WishlistButton({ productId }: { productId: string }) {
   const { data: session } = useSession();
+  const { addToast } = useToast();
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -23,6 +25,7 @@ export function WishlistButton({ productId }: { productId: string }) {
           body: JSON.stringify({ productId }),
         });
         setSaved(false);
+        addToast({ title: "Removed from wishlist", variant: "default" });
       } else {
         await fetch("/api/wishlist", {
           method: "POST",
@@ -30,6 +33,7 @@ export function WishlistButton({ productId }: { productId: string }) {
           body: JSON.stringify({ productId }),
         });
         setSaved(true);
+        addToast({ title: "Saved to wishlist", variant: "success" });
       }
     } catch {} finally {
       setLoading(false);
