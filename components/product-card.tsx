@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Star, Plus, Download } from "lucide-react";
+import { Star, Plus, ShoppingCart } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product-image";
 import { useCartStore } from "@/lib/cart-store";
@@ -17,7 +17,7 @@ interface ProductCardProps {
     previewImageKey: string;
     averageRating: number;
     reviewCount: number;
-    downloadCount?: number;
+    salesCount?: number;
     isFeatured: boolean;
     membersOnly: boolean;
     category: { name: string };
@@ -43,9 +43,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">
-      <div className="rounded-xl bg-white border border-slate-200 overflow-hidden h-full hover:shadow-md hover:border-slate-300 transition-all duration-200 relative">
+      <div className="rounded-xl bg-white border border-slate-200 overflow-hidden h-full hover:shadow-lg hover:border-violet-200 transition-all duration-200 relative">
         {/* Image */}
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-square overflow-hidden bg-slate-50">
           <ProductImage
             category={product.category.name}
             title={product.title}
@@ -57,26 +57,26 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
           {product.isFeatured && !product.compareAtPrice && (
-            <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-bold shadow-sm">
+            <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-violet-500 to-pink-500 text-white text-[10px] font-bold shadow-sm">
               Featured
             </div>
           )}
           {/* Add to cart button on hover */}
           <button
             onClick={handleAddToCart}
-            className="absolute bottom-2 right-2 h-8 w-8 rounded-full bg-white shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-amber-500 hover:text-white text-slate-700"
+            className="absolute bottom-2 right-2 h-9 w-9 rounded-full bg-white shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-violet-500 hover:text-white text-slate-700"
             aria-label="Add to cart"
           >
-            <Plus className="h-4 w-4" />
+            <ShoppingCart className="h-4 w-4" />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-3">
-          <p className="text-[10px] font-semibold text-amber-600 uppercase tracking-wider mb-0.5">
+          <p className="text-[10px] font-semibold text-violet-600 uppercase tracking-wider mb-0.5">
             {product.category.name}
           </p>
-          <h3 className="font-semibold text-sm text-slate-900 line-clamp-2 leading-snug min-h-[2.5em] group-hover:text-amber-600 transition-colors">
+          <h3 className="font-semibold text-sm text-slate-900 line-clamp-2 leading-snug min-h-[2.5em] group-hover:text-violet-600 transition-colors">
             {product.title}
           </h3>
           {product.seller?.name && (
@@ -113,13 +113,10 @@ export function ProductCard({ product }: ProductCardProps) {
               </span>
             )}
           </div>
-          {typeof product.downloadCount === "number" && product.downloadCount > 0 && (
-            <div className="flex items-center gap-1 mt-1">
-              <Download className="h-3 w-3 text-slate-300" />
-              <span className="text-[11px] text-slate-400">
-                {product.downloadCount.toLocaleString()} downloads
-              </span>
-            </div>
+          {typeof product.salesCount === "number" && product.salesCount > 0 && (
+            <p className="text-[11px] text-slate-400 mt-1">
+              {product.salesCount.toLocaleString()} sold
+            </p>
           )}
         </div>
       </div>

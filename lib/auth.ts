@@ -15,7 +15,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Credentials({
       name: "Email",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "admin@zivowan.com" },
+        email: { label: "Email", type: "email", placeholder: "admin@zigzel.com" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
@@ -74,7 +74,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 function generateReferralCode(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let result = "ZW-";
+  let result = "ZG-";
   for (let i = 0; i < 6; i++) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }

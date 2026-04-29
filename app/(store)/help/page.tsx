@@ -13,7 +13,7 @@ import { FaqAccordion } from "./faq-accordion";
 export const metadata: Metadata = {
   title: "Help Center",
   description:
-    "Find answers to common questions about shopping, digital downloads, selling, and account management on Zivowan.",
+    "Find answers to common questions about shopping, print-on-demand products, selling, and account management on Zigzel.",
 };
 
 const categories = [
@@ -25,13 +25,13 @@ const categories = [
   },
   {
     icon: Download,
-    title: "Digital Downloads",
-    description: "Accessing, formats, expiration, and licensing info.",
-    href: "#digital-downloads",
+    title: "Products & Shipping",
+    description: "Product quality, shipping times, tracking, and returns.",
+    href: "#products-shipping",
   },
   {
     icon: Store,
-    title: "Selling on Zivowan",
+    title: "Selling on Zigzel",
     description: "Becoming a seller, commissions, payouts, and product types.",
     href: "#selling",
   },
@@ -57,7 +57,7 @@ export default function HelpCenterPage() {
           </h1>
           <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
             Find answers to common questions about shopping, selling, and
-            managing your account on Zivowan.
+            managing your account on Zigzel.
           </p>
         </div>
       </section>

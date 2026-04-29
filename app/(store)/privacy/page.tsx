@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Zivowan",
+  title: "Privacy Policy | Zigzel",
 };
 
 export default function PrivacyPolicyPage() {
@@ -20,9 +20,9 @@ export default function PrivacyPolicyPage() {
 
       <div className="mx-auto max-w-4xl px-6 py-12">
         <p className="text-sm leading-relaxed text-slate-600">
-          At Zivowan, we are committed to protecting your privacy. This Privacy
+          At Zigzel, we are committed to protecting your privacy. This Privacy
           Policy explains how we collect, use, disclose, and safeguard your
-          information when you use our mental health digital marketplace. Please
+          information when you use our print-on-demand marketplace. Please
           read this policy carefully to understand our views and practices
           regarding your personal data.
         </p>
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Purchase Information:</strong> Billing address, payment
-              method details, and transaction history for digital product
+              method details, and transaction history for product
               purchases.
             </li>
             <li>
@@ -59,10 +59,9 @@ export default function PrivacyPolicyPage() {
             </li>
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Given the sensitive nature of mental health products, we take
-            additional care to ensure that browsing history and purchase data
-            related to mental health topics are treated with the highest level of
-            confidentiality.
+            We take additional care to ensure that browsing history and purchase
+            data are treated with the highest level of confidentiality and
+            stored securely in accordance with industry best practices.
           </p>
         </section>
 
@@ -74,7 +73,7 @@ export default function PrivacyPolicyPage() {
             We use the information we collect to:
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
-            <li>Process transactions and deliver digital products you purchase.</li>
+            <li>Process transactions and deliver products you purchase.</li>
             <li>
               Provide, maintain, and improve our marketplace services.
             </li>
@@ -102,7 +101,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
             <li>
-              <strong>With Sellers:</strong> When you purchase a digital product,
+              <strong>With Sellers:</strong> When you purchase a product,
               we share necessary order details with the seller to fulfill your
               purchase. Sellers do not receive your payment information.
             </li>
@@ -223,10 +222,10 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="mt-3 text-sm leading-relaxed text-slate-600">
             <p>
-              <strong>Email:</strong> privacy@zivowan.com
+              <strong>Email:</strong> privacy@zigzel.com
             </p>
             <p className="mt-1">
-              <strong>Address:</strong> Zivowan Inc., Data Protection Office
+              <strong>Address:</strong> Zigzel Inc., Data Protection Office
             </p>
           </div>
         </section>

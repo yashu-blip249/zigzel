@@ -6,8 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { MembershipButton } from "./membership-button";
 
 export const metadata: Metadata = {
-  title: "Membership Plans | Zivowan",
-  description: "Unlock exclusive access to all premium mental health digital products with a Zivowan membership. Therapy worksheets, workbooks, and professional tools.",
+  title: "Membership Plans | Zigzel",
+  description: "Unlock exclusive access to all premium print-on-demand digital products with a Zigzel membership. Design templates, mockups, and professional tools.",
 };
 
 async function getPlans() {
@@ -32,11 +32,11 @@ export default async function MembershipPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Zivowan Membership
+              Zigzel Membership
             </h1>
             <p className="mt-4 text-lg text-emerald-100">
-              Get unlimited access to exclusive therapy worksheets, professional tools,
-              and members-only mental health resources.
+              Get unlimited access to exclusive design templates, professional tools,
+              and members-only custom product resources.
             </p>
           </div>
         </div>

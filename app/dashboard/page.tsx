@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { formatPrice, formatDate, formatNumber } from "@/lib/utils";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingBag, Download, Users, DollarSign } from "lucide-react";
+import { ShoppingBag, Package, Users, DollarSign } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export default async function DashboardPage() {
   const session = await requireAuth();
   const userId = session.user.id;
 
-  const [recentOrders, downloadStats, referralCount, totalSpent] =
+  const [recentOrders, purchaseStats, referralCount, totalSpent] =
     await Promise.all([
       db.order.findMany({
         where: { userId },
@@ -80,13 +80,13 @@ export default async function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-gray-500">
-              Downloads
+              Purchases
             </CardTitle>
-            <Download className="h-4 w-4 text-gray-400" />
+            <Package className="h-4 w-4 text-gray-400" />
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold">
-              {formatNumber(downloadStats._sum.downloadCount ?? 0)}
+              {formatNumber(purchaseStats._count ?? 0)}
             </p>
           </CardContent>
         </Card>

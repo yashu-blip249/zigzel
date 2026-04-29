@@ -6,17 +6,17 @@ import { ContactForm } from "./contact-form";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with the Zivowan team. We're here to help with orders, seller support, partnerships, and more.",
+    "Get in touch with the Zigzel team. We're here to help with orders, seller support, partnerships, and more.",
 };
 
 const faqs = [
   {
-    question: "How do I request a refund for a digital product?",
+    question: "How do I request a refund for a product?",
     summary:
       "Refund requests can be submitted within 14 days of purchase through your order history.",
   },
   {
-    question: "How do I become a seller on Zivowan?",
+    question: "How do I become a seller on Zigzel?",
     summary:
       "Visit the Sell page to apply. Approval typically takes 2-3 business days.",
   },
@@ -31,8 +31,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Email",
-    value: "support@zivowan.com",
-    href: "mailto:support@zivowan.com",
+    value: "support@zigzel.com",
+    href: "mailto:support@zigzel.com",
   },
   {
     icon: Clock,
@@ -57,7 +57,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
             Have a question, concern, or idea? Our team is ready to help you
-            navigate your mental health marketplace experience.
+            navigate your print-on-demand marketplace experience.
           </p>
         </div>
       </section>

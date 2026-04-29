@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const SAMPLE_CSV = `title,shortDescription,price,compareAtPrice,categorySlug,status,isFeatured,tags
-"Sample Worksheet","A helpful therapy worksheet for anxiety management.",12.99,,anxiety-stress,PUBLISHED,false,"anxiety,worksheet"
-"CBT Journal","Guided CBT journal with daily exercises.",19.99,29.99,journals-workbooks,DRAFT,false,"cbt,journal"
-"Meditation Guide","30-day meditation program for beginners.",9.99,,meditation-mindfulness,PUBLISHED,true,"meditation,beginners"`;
+"Sample T-Shirt Design","A custom print-ready t-shirt design for your store.",12.99,,apparel,PUBLISHED,false,"tshirt,design"
+"Poster Bundle","Curated poster design bundle with multiple styles.",19.99,29.99,wall-art,DRAFT,false,"poster,bundle"
+"Mug Design Pack","10 print-ready mug designs for beginners.",9.99,,drinkware,PUBLISHED,true,"mug,beginners"`;
 
 export function BulkManager() {
   const [importing, setImporting] = useState(false);
@@ -46,7 +46,7 @@ export function BulkManager() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `zivowan-products-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `zigzel-products-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       setResult({ type: "success", message: "Products exported successfully." });
@@ -62,7 +62,7 @@ export function BulkManager() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "zivowan-sample-import.csv";
+    a.download = "zigzel-sample-import.csv";
     a.click();
     URL.revokeObjectURL(url);
   }

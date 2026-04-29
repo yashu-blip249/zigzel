@@ -19,17 +19,17 @@ import { NotificationBell } from "@/components/notification-bell";
 
 const categories = [
   { label: "All Products", href: "/shop" },
-  { label: "Therapy Worksheets", href: "/shop?category=therapy-worksheets" },
-  { label: "Journals & Workbooks", href: "/shop?category=journals-workbooks" },
-  { label: "Meditation & Mindfulness", href: "/shop?category=meditation-mindfulness" },
-  { label: "Anxiety & Stress", href: "/shop?category=anxiety-stress" },
-  { label: "Depression & Mood", href: "/shop?category=depression-mood" },
-  { label: "Trauma & PTSD", href: "/shop?category=trauma-ptsd" },
-  { label: "Self-Care & Growth", href: "/shop?category=self-care-growth" },
-  { label: "Professional Tools", href: "/shop?category=professional-tools" },
-  { label: "Relationship & Social", href: "/shop?category=relationship-social" },
-  { label: "Children & Teens", href: "/shop?category=children-teens" },
-  { label: "Bundles", href: "/shop?category=bundles" },
+  { label: "T-Shirts", href: "/shop?category=t-shirts" },
+  { label: "Hoodies", href: "/shop?category=hoodies" },
+  { label: "Mugs", href: "/shop?category=mugs" },
+  { label: "Phone Cases", href: "/shop?category=phone-cases" },
+  { label: "Posters & Art", href: "/shop?category=posters-art" },
+  { label: "Stickers", href: "/shop?category=stickers" },
+  { label: "Canvas Prints", href: "/shop?category=canvas-prints" },
+  { label: "Tote Bags", href: "/shop?category=tote-bags" },
+  { label: "3D Designs", href: "/shop?category=3d-designs" },
+  { label: "Home Decor", href: "/shop?category=home-decor" },
+  { label: "Accessories", href: "/shop?category=accessories" },
   { label: "Deals", href: "/deals" },
 ];
 
@@ -56,11 +56,11 @@ export function Header() {
         <div className="flex h-14 items-center gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center">
-              <span className="text-white font-bold text-sm tracking-tighter">ZW</span>
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center">
+              <span className="text-white font-bold text-sm tracking-tighter">ZG</span>
             </div>
             <span className="text-xl font-bold tracking-tight text-slate-900 hidden sm:block">
-              Zivowan
+              Zigzel
             </span>
           </Link>
 
@@ -75,20 +75,21 @@ export function Header() {
                 defaultValue="all"
               >
                 <option value="all">All</option>
-                <option value="therapy-worksheets">Therapy Worksheets</option>
-                <option value="journals-workbooks">Journals & Workbooks</option>
-                <option value="meditation-mindfulness">Meditation</option>
-                <option value="anxiety-stress">Anxiety & Stress</option>
-                <option value="depression-mood">Depression & Mood</option>
-                <option value="professional-tools">Professional Tools</option>
-                <option value="children-teens">Children & Teens</option>
+                <option value="t-shirts">T-Shirts</option>
+                <option value="hoodies">Hoodies</option>
+                <option value="mugs">Mugs</option>
+                <option value="phone-cases">Phone Cases</option>
+                <option value="posters-art">Posters & Art</option>
+                <option value="stickers">Stickers</option>
+                <option value="canvas-prints">Canvas Prints</option>
+                <option value="3d-designs">3D Designs</option>
               </select>
               <input
                 ref={searchRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search therapy worksheets, workbooks, meditation guides..."
+                placeholder="Search t-shirts, mugs, posters, stickers, 3D designs..."
                 className="flex-1 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none bg-white"
               />
               <button
@@ -183,7 +184,7 @@ export function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search therapy worksheets, workbooks, meditation guides..."
+              placeholder="Search t-shirts, mugs, posters, stickers..."
               className="flex-1 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <button

@@ -95,10 +95,10 @@ export function AdminSidebar() {
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center">
-              <span className="text-white font-bold text-xs tracking-tighter">ZW</span>
+              <span className="text-white font-bold text-xs tracking-tighter">ZG</span>
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900 tracking-tight">Zivowan</p>
+              <p className="text-sm font-bold text-slate-900 tracking-tight">Zigzel</p>
               <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Admin</p>
             </div>
           </div>

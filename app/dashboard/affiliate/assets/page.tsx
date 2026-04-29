@@ -55,15 +55,15 @@ export default async function AffiliateAssetsPage() {
   const copySnippets = [
     {
       label: "Social Media Post",
-      text: `Check out Zivowan for premium digital products! Use my link for the best deals: ${refLink}`,
+      text: `Check out Zigzel for premium digital products! Use my link for the best deals: ${refLink}`,
     },
     {
       label: "Email Copy",
-      text: `Hi there,\n\nI wanted to share Zivowan with you - it's an amazing marketplace for digital products. Browse their collection here: ${refLink}\n\nBest regards`,
+      text: `Hi there,\n\nI wanted to share Zigzel with you - it's an amazing marketplace for digital products. Browse their collection here: ${refLink}\n\nBest regards`,
     },
     {
       label: "Blog Paragraph",
-      text: `If you're looking for high-quality digital products, I highly recommend Zivowan. They offer a curated selection of tools and resources that have helped me tremendously. You can check them out at ${refLink}`,
+      text: `If you're looking for high-quality digital products, I highly recommend Zigzel. They offer a curated selection of tools and resources that have helped me tremendously. You can check them out at ${refLink}`,
     },
   ];
 
@@ -78,7 +78,7 @@ export default async function AffiliateAssetsPage() {
         <CardContent>
           <div className="space-y-6">
             {banners.map((banner) => {
-              const htmlCode = `<a href="${refLink}" target="_blank" rel="noopener"><img src="${siteUrl}${banner.url}" width="${banner.width}" height="${banner.height}" alt="Zivowan" /></a>`;
+              const htmlCode = `<a href="${refLink}" target="_blank" rel="noopener"><img src="${siteUrl}${banner.url}" width="${banner.width}" height="${banner.height}" alt="Zigzel" /></a>`;
               return (
                 <div key={banner.name} className="space-y-2">
                   <h3 className="text-sm font-medium">{banner.name}</h3>

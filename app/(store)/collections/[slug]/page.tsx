@@ -17,13 +17,13 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
       where: { slug, isPublished: true },
       select: { title: true, description: true },
     });
-    if (!collection) return { title: "Collection Not Found | Zivowan" };
+    if (!collection) return { title: "Collection Not Found | Zigzel" };
     return {
-      title: `${collection.title} | Zivowan`,
-      description: collection.description ?? `Browse the ${collection.title} collection on Zivowan.`,
+      title: `${collection.title} | Zigzel`,
+      description: collection.description ?? `Browse the ${collection.title} collection on Zigzel.`,
     };
   } catch {
-    return { title: "Collection | Zivowan" };
+    return { title: "Collection | Zigzel" };
   }
 }
 

@@ -16,8 +16,8 @@ export async function generateMetadata({
   return {
     title: q ? `Search results for "${q}"` : "Search Products",
     description: q
-      ? `Browse search results for "${q}" on Zivowan.`
-      : "Search for digital products on Zivowan.",
+      ? `Browse search results for "${q}" on Zigzel.`
+      : "Search for custom products on Zigzel.",
   };
 }
 
@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               Enter a search term
             </h1>
             <p className="mt-3 text-slate-300">
-              Type a keyword to find digital products.
+              Type a keyword to find custom products.
             </p>
             <Link
               href="/shop"

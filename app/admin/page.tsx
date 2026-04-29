@@ -27,9 +27,9 @@ export default async function AdminDashboardPage() {
     db.user.count({ where: { createdAt: { gte: startOfMonth } } }),
     db.product.count({ where: { status: "PUBLISHED" } }),
     db.product.findMany({
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
       take: 8,
-      select: { id: true, title: true, price: true, downloadCount: true, status: true, category: { select: { name: true } } },
+      select: { id: true, title: true, price: true, salesCount: true, status: true, category: { select: { name: true } } },
     }),
     db.revenueSnapshot.findMany({
       orderBy: { date: "asc" },
@@ -178,7 +178,7 @@ export default async function AdminDashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-base">Top Products</CardTitle>
-              <p className="text-xs text-slate-500 mt-0.5">By download count</p>
+              <p className="text-xs text-slate-500 mt-0.5">By sales count</p>
             </div>
           </CardHeader>
           <CardContent>
@@ -194,7 +194,7 @@ export default async function AdminDashboardPage() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-sm font-semibold text-slate-900">{formatPrice(product.price)}</p>
-                    <p className="text-xs text-slate-400">{formatNumber(product.downloadCount)} downloads</p>
+                    <p className="text-xs text-slate-400">{formatNumber(product.salesCount)} sold</p>
                   </div>
                 </div>
               ))}

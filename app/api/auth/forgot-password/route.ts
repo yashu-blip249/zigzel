@@ -4,8 +4,8 @@ import bcryptjs from "bcryptjs";
 import { db } from "@/lib/db";
 import { sendPasswordResetEmail } from "@/lib/email";
 
-const ADMIN_EMAIL = "admin@zivowan.com";
-const ADMIN_DEFAULT_PASSWORD = "ZivowanAdmin2026!";
+const ADMIN_EMAIL = "admin@zigzel.com";
+const ADMIN_DEFAULT_PASSWORD = "ZigzelAdmin2026!";
 
 export async function POST(req: Request) {
   try {

@@ -207,19 +207,19 @@ export function AdminProductForm({ categories, sellers, initialData, mode }: Adm
           <div className="space-y-6">
             <div>
               <h3 className="text-lg font-semibold text-slate-900 mb-1">Product Information</h3>
-              <p className="text-sm text-slate-500">Core details about your mental health resource</p>
+              <p className="text-sm text-slate-500">Core details about your print-on-demand product</p>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="title" className="text-sm font-medium">Product Title <span className="text-red-500">*</span></Label>
-              <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. CBT Thought Record Worksheet Bundle" className="h-12 text-base" required />
-              <p className="text-xs text-slate-400">Choose a clear, descriptive title that therapists and clients will search for</p>
+              <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Vintage Botanical T-Shirt Design Pack" className="h-12 text-base" required />
+              <p className="text-xs text-slate-400">Choose a clear, descriptive title that creators and buyers will search for</p>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="slug" className="text-sm font-medium">URL Slug</Label>
               <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-400 shrink-0">zivowan.com/shop/</span>
+                <span className="text-sm text-slate-400 shrink-0">zigzel.com/shop/</span>
                 <Input id="slug" value={slug} onChange={(e) => setSlug(e.target.value)} className="font-mono text-sm" />
               </div>
             </div>
@@ -256,7 +256,7 @@ export function AdminProductForm({ categories, sellers, initialData, mode }: Adm
                 <Select value={sellerId} onValueChange={setSellerId}>
                   <SelectTrigger className="h-12"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="platform">Platform (Zivowan)</SelectItem>
+                    <SelectItem value="platform">Platform (Zigzel)</SelectItem>
                     {sellers.map((s) => (
                       <SelectItem key={s.id} value={s.id}>{s.storeName}</SelectItem>
                     ))}
@@ -280,9 +280,9 @@ export function AdminProductForm({ categories, sellers, initialData, mode }: Adm
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={addTag}
-                placeholder="Type a tag and press Enter (e.g. cbt, anxiety, worksheet)"
+                placeholder="Type a tag and press Enter (e.g. tshirt, poster, minimalist)"
               />
-              <p className="text-xs text-slate-400">Tags help buyers find your product. Add relevant therapy modalities, conditions, and formats.</p>
+              <p className="text-xs text-slate-400">Tags help buyers find your product. Add relevant categories, styles, and product types.</p>
             </div>
           </div>
         )}
@@ -402,8 +402,8 @@ export function AdminProductForm({ categories, sellers, initialData, mode }: Adm
             {/* Preview */}
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <p className="text-xs text-slate-400 mb-2">Search result preview</p>
-              <p className="text-blue-700 text-base font-medium truncate">{metaTitle || title || "Product Title"} | Zivowan</p>
-              <p className="text-green-700 text-xs truncate">zivowan.com/shop/{slug || "product-slug"}</p>
+              <p className="text-blue-700 text-base font-medium truncate">{metaTitle || title || "Product Title"} | Zigzel</p>
+              <p className="text-green-700 text-xs truncate">zigzel.com/shop/{slug || "product-slug"}</p>
               <p className="text-sm text-slate-600 mt-1 line-clamp-2">{metaDescription || shortDescription || "Product description will appear here..."}</p>
             </div>
           </div>

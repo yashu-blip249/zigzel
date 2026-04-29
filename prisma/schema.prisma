@@ -101,6 +101,32 @@ model Category {
   sortOrder   Int       @default(0)
   createdAt   DateTime  @default(now())
   products    Product[]
+  productTypes ProductType[]
+
+  @@index([slug])
+}
+
+// ─── POD PRODUCT TYPES ──────────────────────────────────────
+// e.g. T-Shirt, Mug, Phone Case, Poster, Sticker, Canvas, 3D Print
+model ProductType {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  slug            String   @unique
+  description     String?  @db.Text
+  icon            String?
+  basePrice       Int      @default(0)
+  categoryId      String?
+  availableSizes  String[]
+  availableColors String[]
+  availableMaterials String[]
+  printAreas      String[]
+  mockupImageKeys String[]
+  isActive        Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  category Category? @relation(fields: [categoryId], references: [id])
+  variants ProductVariant[]
 
   @@index([slug])
 }
@@ -114,6 +140,8 @@ model Product {
   price            Int
   compareAtPrice   Int?
   previewImageKey  String
+  designFileKey    String?
+  designImageKeys  String[]
   fileKey          String
   fileName         String
   fileSize         Int
@@ -126,7 +154,7 @@ model Product {
   metaTitle        String?
   metaDescription  String?
   tags             String[]
-  downloadCount    Int           @default(0)
+  salesCount       Int           @default(0)
   averageRating    Float         @default(0)
   reviewCount      Int           @default(0)
   createdAt        DateTime      @default(now())
@@ -142,12 +170,55 @@ model Product {
   collectionItems CollectionItem[]
   recentlyViewed RecentlyViewed[]
   flashSales     FlashSale[]
+  variants       ProductVariant[]
 
   @@index([slug])
   @@index([categoryId])
   @@index([sellerId])
   @@index([status])
   @@index([isFeatured])
+}
+
+// ─── PRODUCT VARIANTS (size/color/material combos) ──────────
+model ProductVariant {
+  id            String  @id @default(cuid())
+  productId     String
+  productTypeId String?
+  size          String?
+  color         String?
+  colorHex      String?
+  material      String?
+  sku           String? @unique
+  price         Int
+  compareAtPrice Int?
+  mockupImageKey String?
+  isAvailable   Boolean @default(true)
+  createdAt     DateTime @default(now())
+
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productType ProductType? @relation(fields: [productTypeId], references: [id])
+
+  @@index([productId])
+  @@index([productTypeId])
+}
+
+// ─── SHIPPING ADDRESS ───────────────────────────────────────
+model ShippingAddress {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  fullName    String
+  addressLine1 String
+  addressLine2 String?
+  city        String
+  state       String?
+  postalCode  String
+  country     String
+  phone       String?
+  createdAt   DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
 }
 
 // ─── ORDERS ──────────────────────────────────────────────────
@@ -163,8 +234,12 @@ model Order {
   userId                String
   email                 String
   totalAmount           Int
+  shippingCost          Int         @default(0)
   currency              String      @default("usd")
   status                OrderStatus @default(PENDING)
+  fulfillmentStatus     String      @default("unfulfilled")
+  trackingNumber        String?
+  trackingUrl           String?
   stripeSessionId       String?     @unique
   stripePaymentIntentId String?     @unique
   affiliateId           String?
@@ -178,6 +253,7 @@ model Order {
   affiliateConversion AffiliateConversion?
   messages            Message[]
   dispute             Dispute?
+  shippingAddress     ShippingAddress?
 
   @@index([userId])
   @@index([stripeSessionId])
@@ -189,7 +265,11 @@ model OrderItem {
   orderId   String
   productId String?
   bundleId  String?
+  variantId String?
   title     String
+  size      String?
+  color     String?
+  material  String?
   price     Int
   quantity  Int     @default(1)
 
@@ -587,7 +667,7 @@ model RevenueSnapshot {
   revenue   Int
   orders    Int
   newUsers  Int
-  downloads Int
+  unitsSold Int      @default(0)
   createdAt DateTime @default(now())
 }
 

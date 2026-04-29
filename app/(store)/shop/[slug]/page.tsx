@@ -8,7 +8,7 @@ import { auth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Star, Download, FileText, Shield, Clock, Heart, Share2, ChevronRight, CheckCircle } from "lucide-react";
+import { Star, ShoppingBag, FileText, Shield, Clock, Heart, Share2, ChevronRight, CheckCircle, Package } from "lucide-react";
 import { AddToCartButton } from "./add-to-cart-button";
 import { WishlistButton } from "./wishlist-button";
 import { ReviewForm } from "./review-form";
@@ -42,7 +42,7 @@ async function getRelatedProducts(categoryId: string, excludeId: string) {
       where: { categoryId, status: "PUBLISHED", id: { not: excludeId } },
       include: { category: true },
       take: 4,
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
     });
   } catch {
     return [];
@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     auth(),
   ]);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.com";
 
   let isMemberLocked = false;
   if (product.membersOnly && session?.user?.id) {
@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div className="absolute inset-0 bg-gradient-to-br from-amber-50/30 to-transparent" />
               <div className="relative flex flex-col items-center gap-3">
                 <div className="h-20 w-20 rounded-3xl bg-slate-900/5 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-slate-200">ZW</span>
+                  <span className="text-3xl font-bold text-slate-200">ZG</span>
                 </div>
                 <span className="text-sm font-medium text-slate-300">{product.fileType.toUpperCase()}</span>
               </div>
@@ -161,8 +161,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </div>
               )}
               <div className="flex items-center gap-1.5 text-slate-400">
-                <Download className="h-4 w-4" />
-                <span>{formatNumber(product.downloadCount)} downloads</span>
+                <ShoppingBag className="h-4 w-4" />
+                <span>{formatNumber(product.salesCount)} sold</span>
               </div>
             </div>
 
@@ -202,7 +202,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <Shield className="h-6 w-6 text-amber-600" />
                   <div>
                     <h3 className="font-bold text-amber-900">Members Only Product</h3>
-                    <p className="text-sm text-amber-700 mt-0.5">Unlock with a Zivowan membership.</p>
+                    <p className="text-sm text-amber-700 mt-0.5">Unlock with a Zigzel membership.</p>
                   </div>
                 </div>
                 <Button asChild className="mt-4 w-full" size="lg" variant="accent">
@@ -221,10 +221,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {/* Trust signals */}
             <div className="mt-8 grid grid-cols-2 gap-3">
               {[
-                { icon: Download, text: "Instant download" },
-                { icon: FileText, text: `${product.fileType.toUpperCase()} format` },
+                { icon: Package, text: "Ships to your door" },
+                { icon: FileText, text: "Premium quality" },
                 { icon: Shield, text: "Secure checkout" },
-                { icon: Clock, text: "Lifetime access" },
+                { icon: Clock, text: "Order tracking" },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-2 text-sm text-slate-500">
                   <Icon className="h-4 w-4 text-emerald-600" />
@@ -319,7 +319,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <div className="premium-card rounded-2xl bg-white overflow-hidden">
                     <div className="aspect-[4/3] bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
                       <div className="h-10 w-10 rounded-xl bg-slate-900/5 flex items-center justify-center">
-                        <span className="text-sm font-bold text-slate-300 group-hover:text-amber-400 transition-colors">ZW</span>
+                        <span className="text-sm font-bold text-slate-300 group-hover:text-amber-400 transition-colors">ZG</span>
                       </div>
                     </div>
                     <div className="p-4">

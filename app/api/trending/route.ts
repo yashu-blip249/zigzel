@@ -5,12 +5,12 @@ export async function GET() {
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-    // Get top 12 products by downloadCount, filtering to those updated recently
-    // Since downloadCount is cumulative, we use it as the trending signal
+    // Get top 12 products by salesCount, filtering to those with sales
+    // Since salesCount is cumulative, we use it as the trending signal
     const products = await db.product.findMany({
       where: {
         status: "PUBLISHED",
-        downloadCount: { gt: 0 },
+        salesCount: { gt: 0 },
       },
       select: {
         id: true,
@@ -22,10 +22,10 @@ export async function GET() {
         previewImageKey: true,
         averageRating: true,
         reviewCount: true,
-        downloadCount: true,
+        salesCount: true,
         createdAt: true,
       },
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
       take: 12,
     });
 

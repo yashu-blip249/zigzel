@@ -8,7 +8,7 @@ export function generateProductSchema(product: {
   reviewCount: number;
   status: string;
 }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.vercel.app";
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -50,24 +50,24 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
 }
 
 export function generateOrganizationSchema() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.vercel.app";
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Zivowan",
+    name: "Zigzel",
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
-    description: "The Mental Health Marketplace — Digital Tools for Therapists, Counselors & Self-Help",
+    description: "Print-on-Demand Marketplace — Custom T-Shirts, Mugs, Posters, Phone Cases, Stickers, 3D Designs & More",
     sameAs: [],
   };
 }
 
 export function generateWebSiteSchema() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.vercel.app";
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Zivowan",
+    name: "Zigzel",
     url: siteUrl,
     potentialAction: {
       "@type": "SearchAction",

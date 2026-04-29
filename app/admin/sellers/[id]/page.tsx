@@ -31,7 +31,7 @@ export default async function AdminSellerDetailPage({
           title: true,
           price: true,
           status: true,
-          downloadCount: true,
+          salesCount: true,
         },
       },
     },
@@ -183,7 +183,7 @@ export default async function AdminSellerDetailPage({
                       </Badge>
                     </td>
                     <td className="py-3 text-center">
-                      {formatNumber(p.downloadCount)}
+                      {formatNumber(p.salesCount)}
                     </td>
                     <td className="py-3 text-right">
                       {formatPrice(p.price)}

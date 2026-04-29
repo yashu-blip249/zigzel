@@ -5,8 +5,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Unsubscribe | Zivowan",
-  description: "Unsubscribe from the Zivowan newsletter.",
+  title: "Unsubscribe | Zigzel",
+  description: "Unsubscribe from the Zigzel newsletter.",
 };
 
 interface UnsubscribePageProps {
@@ -58,7 +58,7 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
                 You&apos;ve Been Unsubscribed
               </h1>
               <p className="mt-3 text-gray-600">
-                You will no longer receive marketing emails from Zivowan.
+                You will no longer receive marketing emails from Zigzel.
                 We&apos;re sorry to see you go.
               </p>
             </>

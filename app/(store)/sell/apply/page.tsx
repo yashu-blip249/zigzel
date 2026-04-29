@@ -73,7 +73,7 @@ export default function SellerApplyPage() {
             </div>
             <h1 className="mt-6 text-2xl font-bold text-gray-900">Application Submitted!</h1>
             <p className="mt-3 text-gray-600">
-              Thank you for applying to sell on Zivowan. Our team will review
+              Thank you for applying to sell on Zigzel. Our team will review
               your application within 2 business days. We&apos;ll notify you by email
               once a decision has been made.
             </p>
@@ -116,7 +116,7 @@ export default function SellerApplyPage() {
                 className="mt-1.5"
               />
               <p className="mt-1 text-xs text-gray-500">
-                This will be your public store name on Zivowan.
+                This will be your public store name on Zigzel.
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export default function SellerApplyPage() {
                 id="bio"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="Tell us about your background in mental health, therapy, or counseling..."
+                placeholder="Tell us about your background in design, illustration, or creative work..."
                 required
                 rows={4}
                 className="mt-1.5"
@@ -177,12 +177,12 @@ export default function SellerApplyPage() {
             </div>
 
             <div>
-              <Label htmlFor="reason">Why do you want to sell on Zivowan?</Label>
+              <Label htmlFor="reason">Why do you want to sell on Zigzel?</Label>
               <Textarea
                 id="reason"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="What mental health resources are you planning to sell? (e.g., therapy worksheets, CBT workbooks, treatment plans)"
+                placeholder="What custom products are you planning to sell? (e.g., t-shirt designs, mockup templates, sublimation files)"
                 required
                 rows={4}
                 className="mt-1.5"

@@ -10,10 +10,10 @@ import {
 
 describe('generateProductSchema', () => {
   const product = {
-    title: 'CBT Worksheet',
-    description: 'A cognitive behavioral therapy worksheet',
+    title: 'Custom Poster Design',
+    description: 'A premium print-on-demand poster design',
     price: 1999,
-    slug: 'cbt-worksheet',
+    slug: 'custom-poster-design',
     previewImageKey: 'https://example.com/image.png',
     averageRating: 4.5,
     reviewCount: 10,
@@ -28,8 +28,8 @@ describe('generateProductSchema', () => {
 
   it('sets product name and description', () => {
     const schema = generateProductSchema(product)
-    expect(schema.name).toBe('CBT Worksheet')
-    expect(schema.description).toBe('A cognitive behavioral therapy worksheet')
+    expect(schema.name).toBe('Custom Poster Design')
+    expect(schema.description).toBe('A premium print-on-demand poster design')
   })
 
   it('converts price from cents to dollars', () => {
@@ -64,8 +64,8 @@ describe('generateProductSchema', () => {
 describe('generateBreadcrumbSchema', () => {
   it('creates breadcrumb list with correct positions', () => {
     const items = [
-      { name: 'Home', url: 'https://zivowan.com' },
-      { name: 'Shop', url: 'https://zivowan.com/shop' },
+      { name: 'Home', url: 'https://zigzel.com' },
+      { name: 'Shop', url: 'https://zigzel.com/shop' },
     ]
     const schema = generateBreadcrumbSchema(items)
     expect(schema['@type']).toBe('BreadcrumbList')
@@ -79,7 +79,7 @@ describe('generateOrganizationSchema', () => {
   it('returns Organization schema', () => {
     const schema = generateOrganizationSchema()
     expect(schema['@type']).toBe('Organization')
-    expect(schema.name).toBe('Zivowan')
+    expect(schema.name).toBe('Zigzel')
   })
 })
 
@@ -87,7 +87,7 @@ describe('generateWebSiteSchema', () => {
   it('returns WebSite schema with search action', () => {
     const schema = generateWebSiteSchema()
     expect(schema['@type']).toBe('WebSite')
-    expect(schema.name).toBe('Zivowan')
+    expect(schema.name).toBe('Zigzel')
     expect(schema.potentialAction['@type']).toBe('SearchAction')
   })
 })
@@ -95,23 +95,23 @@ describe('generateWebSiteSchema', () => {
 describe('generateFAQSchema', () => {
   it('creates FAQ page schema', () => {
     const faqs = [
-      { question: 'What is Zivowan?', answer: 'A marketplace.' },
+      { question: 'What is Zigzel?', answer: 'A marketplace.' },
       { question: 'How does it work?', answer: 'You buy stuff.' },
     ]
     const schema = generateFAQSchema(faqs)
     expect(schema['@type']).toBe('FAQPage')
     expect(schema.mainEntity).toHaveLength(2)
-    expect(schema.mainEntity[0].name).toBe('What is Zivowan?')
+    expect(schema.mainEntity[0].name).toBe('What is Zigzel?')
     expect(schema.mainEntity[0].acceptedAnswer.text).toBe('A marketplace.')
   })
 })
 
 describe('generateCollectionSchema', () => {
   it('creates CollectionPage schema', () => {
-    const schema = generateCollectionSchema('Worksheets', 'All worksheets', 'https://zivowan.com/shop/worksheets')
+    const schema = generateCollectionSchema('Worksheets', 'All worksheets', 'https://zigzel.com/shop/worksheets')
     expect(schema['@type']).toBe('CollectionPage')
     expect(schema.name).toBe('Worksheets')
     expect(schema.description).toBe('All worksheets')
-    expect(schema.url).toBe('https://zivowan.com/shop/worksheets')
+    expect(schema.url).toBe('https://zigzel.com/shop/worksheets')
   })
 })

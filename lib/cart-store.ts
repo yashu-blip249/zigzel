@@ -33,6 +33,6 @@ export const useCartStore = create<CartStore>()(
       clearCart: () => set({ items: [] }),
       getTotal: () => get().items.reduce((sum, item) => sum + item.price, 0),
     }),
-    { name: "zivowan-cart" }
+    { name: "zigzel-cart" }
   )
 );

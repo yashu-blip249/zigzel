@@ -7,7 +7,7 @@ import { CountdownTimer } from "./countdown-timer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Today's Deals | Zivowan",
+  title: "Today's Deals | Zigzel",
   description: "Discover amazing deals on premium health and wellness digital products.",
 };
 

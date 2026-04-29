@@ -134,7 +134,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
 
     await db.product.update({
       where: { id: productId },
-      data: { downloadCount: { increment: 1 } },
+      data: { salesCount: { increment: 1 } },
     });
   }
 

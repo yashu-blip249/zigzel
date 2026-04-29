@@ -10,18 +10,18 @@ import { useCartStore, type CartItem } from '@/lib/cart-store'
 const mockItem: CartItem = {
   id: 'prod-1',
   type: 'product',
-  title: 'CBT Worksheet',
+  title: 'Custom T-Shirt Design',
   price: 1999,
-  slug: 'cbt-worksheet',
+  slug: 'custom-tshirt-design',
   imageKey: 'image-1.png',
 }
 
 const mockItem2: CartItem = {
   id: 'prod-2',
   type: 'bundle',
-  title: 'Therapy Bundle',
+  title: 'Designer Bundle',
   price: 4999,
-  slug: 'therapy-bundle',
+  slug: 'designer-bundle',
   imageKey: 'image-2.png',
 }
 

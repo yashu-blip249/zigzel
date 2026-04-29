@@ -3,8 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AffiliateJoinButton } from "./affiliate-join-button";
 
 export const metadata: Metadata = {
-  title: "Affiliate Program | Zivowan",
-  description: "Earn 20% commission promoting mental health digital products. Share therapy worksheets, workbooks, and counseling resources with your audience.",
+  title: "Affiliate Program | Zigzel",
+  description: "Earn 20% commission promoting print-on-demand digital products. Share design templates, mockups, and creative resources with your audience.",
 };
 
 const features = [
@@ -44,11 +44,11 @@ export default function AffiliatePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Earn With Zivowan
+              Earn With Zigzel
             </h1>
             <p className="mt-4 text-lg text-emerald-100">
               Join our affiliate program and earn 20% commission promoting
-              mental health worksheets, therapy workbooks, and counseling resources.
+              design templates, product mockups, and creative resources.
             </p>
             <div className="mt-10">
               <AffiliateJoinButton />
@@ -111,7 +111,7 @@ export default function AffiliatePage() {
             Start Earning Today
           </h2>
           <p className="mt-3 text-gray-600">
-            Sign in to your Zivowan account and activate your affiliate link in seconds.
+            Sign in to your Zigzel account and activate your affiliate link in seconds.
           </p>
           <div className="mt-8">
             <AffiliateJoinButton />

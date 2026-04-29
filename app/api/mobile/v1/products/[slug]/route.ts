@@ -45,7 +45,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       fileSize: product.fileSize,
       rating: product.averageRating,
       reviewCount: product.reviewCount,
-      downloadCount: product.downloadCount,
+      salesCount: product.salesCount,
       isFeatured: product.isFeatured,
       membersOnly: product.membersOnly,
       tags: product.tags,

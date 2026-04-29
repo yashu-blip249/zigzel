@@ -74,11 +74,11 @@ export default function SignupPage() {
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
-                }}>ZW</span>
+                }}>ZG</span>
               </div>
               <h1 className="mt-6 text-2xl font-bold text-slate-900 tracking-tight">Create your account</h1>
               <p className="mt-2 text-sm text-slate-500">
-                Join thousands of mental health professionals on Zivowan.
+                Join thousands of independent creators on Zigzel.
               </p>
             </div>
 

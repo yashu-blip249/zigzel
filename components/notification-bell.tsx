@@ -6,8 +6,8 @@ import Link from "next/link";
 
 const sampleNotifications = [
   { id: "1", title: "Your order has been confirmed", time: "2 hours ago", read: false },
-  { id: "2", title: "New product in Therapy Worksheets", time: "1 day ago", read: false },
-  { id: "3", title: "Welcome to Zivowan!", time: "3 days ago", read: true },
+  { id: "2", title: "New product in Custom Apparel", time: "1 day ago", read: false },
+  { id: "3", title: "Welcome to Zigzel!", time: "3 days ago", read: true },
 ];
 
 export function NotificationBell() {

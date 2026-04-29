@@ -4,10 +4,10 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 
 const messages = [
-  "New: CBT Thought Record Bundle — 50 worksheets for $14.99",
-  "Therapists: Get 20% off Professional Tools with code THERAPY20",
-  "Free instant download on all digital products",
-  "Join 4,800+ mental health professionals using Zivowan",
+  "New: Vintage Design Bundle — 50 templates for $14.99",
+  "Creators: Get 20% off Design Tools with code CREATE20",
+  "Free shipping on all print-on-demand products",
+  "Join 4,800+ creators and designers using Zigzel",
 ];
 
 export function PromoBanner() {

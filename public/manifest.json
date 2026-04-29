@@ -1,8 +1,8 @@
 {
-  "name": "Zivowan",
-  "short_name": "Zivowan",
-  "description": "The Mental Health Marketplace — Digital Tools for Therapists, Counselors & Self-Help",
-  "theme_color": "#0F172A",
+  "name": "Zigzel",
+  "short_name": "Zigzel",
+  "description": "Print-on-Demand Marketplace — Custom T-Shirts, Mugs, Posters, Phone Cases, Stickers, 3D Designs & More",
+  "theme_color": "#7C3AED",
   "background_color": "#FAFAF9",
   "display": "standalone",
   "start_url": "/",
@@ -11,5 +11,5 @@
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "categories": ["health", "mental-health", "education", "therapy"]
+  "categories": ["shopping", "design", "art", "print-on-demand"]
 }

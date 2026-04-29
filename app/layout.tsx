@@ -7,18 +7,18 @@ import { Providers } from "@/components/providers";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: { default: "Zivowan — The Mental Health Digital Marketplace", template: "%s | Zivowan" },
-  description: "The marketplace for mental health digital products. Therapy worksheets, CBT tools, meditation guides, self-help workbooks, and counseling resources for therapists and individuals.",
+  title: { default: "Zigzel — Print-on-Demand Marketplace", template: "%s | Zigzel" },
+  description: "The print-on-demand marketplace for unique designs. Custom t-shirts, mugs, phone cases, posters, stickers, canvas prints, 3D designs & more. Made to order, shipped worldwide.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   manifest: "/manifest.json",
   openGraph: {
     type: "website",
-    siteName: "Zivowan",
-    title: "Zivowan — The Mental Health Digital Marketplace",
-    description: "Digital tools for therapists, counselors, and self-help. Therapy worksheets, CBT workbooks, meditation guides, and professional resources.",
+    siteName: "Zigzel",
+    title: "Zigzel — Print-on-Demand Marketplace",
+    description: "Custom t-shirts, mugs, phone cases, posters, stickers, 3D designs & more. Unique designs from independent artists, made to order & shipped worldwide.",
   },
   twitter: { card: "summary_large_image" },
-  other: { "theme-color": "#0F172A" },
+  other: { "theme-color": "#7C3AED" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

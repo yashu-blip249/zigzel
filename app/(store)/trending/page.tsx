@@ -5,8 +5,8 @@ import { TrendingUp, BarChart3 } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Trending Now | Zivowan",
-  description: "Discover the most popular health and wellness products trending right now.",
+  title: "Trending Now | Zigzel",
+  description: "Discover the most popular print-on-demand products trending right now.",
 };
 
 export default async function TrendingPage() {
@@ -22,7 +22,7 @@ export default async function TrendingPage() {
     reviewCount: number;
     isFeatured: boolean;
     membersOnly: boolean;
-    downloadCount: number;
+    salesCount: number;
     category: { name: string };
   }> = [];
 
@@ -30,10 +30,10 @@ export default async function TrendingPage() {
     products = await db.product.findMany({
       where: {
         status: "PUBLISHED",
-        downloadCount: { gt: 0 },
+        salesCount: { gt: 0 },
       },
       include: { category: { select: { name: true } } },
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
       take: 24,
     });
   } catch {
@@ -55,7 +55,7 @@ export default async function TrendingPage() {
               Trending <span className="gradient-text">Now</span>
             </h1>
             <p className="mt-4 text-lg text-slate-300 max-w-2xl mx-auto">
-              See what the community is loving. The most downloaded wellness products this month.
+              See what the community is loving. The most popular custom products this month.
             </p>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default async function TrendingPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex items-center gap-3 mb-8">
-          <h2 className="text-2xl font-bold text-slate-900">Top Downloads</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Top Sellers</h2>
           <Badge variant="accent">{products.length} products</Badge>
         </div>
 

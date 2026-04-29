@@ -103,9 +103,9 @@ export default function GiftCardsPage() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center">
-                    <span className="text-sm font-bold">ZW</span>
+                    <span className="text-sm font-bold">ZG</span>
                   </div>
-                  <span className="font-semibold tracking-tight">Zivowan</span>
+                  <span className="font-semibold tracking-tight">Zigzel</span>
                 </div>
                 {result.isActive ? (
                   <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Active</Badge>

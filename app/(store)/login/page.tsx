@@ -60,9 +60,9 @@ function LoginForm() {
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
-                }}>ZW</span>
+                }}>ZG</span>
               </div>
-              <h1 className="mt-6 text-2xl font-bold text-slate-900 tracking-tight">Sign in to Zivowan</h1>
+              <h1 className="mt-6 text-2xl font-bold text-slate-900 tracking-tight">Sign in to Zigzel</h1>
               <p className="mt-2 text-sm text-slate-500">
                 Access your purchases, dashboard, and account settings.
               </p>
@@ -161,8 +161,8 @@ function LoginForm() {
                   </svg>
                 ))}
               </div>
-              <p className="text-xs font-semibold text-slate-600">Join 4,800+ mental health professionals</p>
-              <p className="text-[10px] text-slate-400 mt-0.5">who trust Zivowan for therapy worksheets & clinical tools</p>
+              <p className="text-xs font-semibold text-slate-600">Join 4,800+ independent creators</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">who trust Zigzel for print-on-demand products & design tools</p>
             </div>
 
             <p className="mt-6 text-center text-xs text-slate-400">

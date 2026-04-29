@@ -6,7 +6,7 @@ import { blogPosts } from "./posts";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Mental health resources, insights, and expert guidance for therapists, counselors, and individuals seeking personal growth.",
+    "Print-on-demand tips, design inspiration, and expert guidance for artists, creators, and anyone who loves custom products.",
 };
 
 const categoryColors: Record<string, { bg: string; text: string }> = {
@@ -28,14 +28,14 @@ export default function BlogPage() {
         <div className="mx-auto max-w-7xl px-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-1.5 text-sm font-medium text-amber-400 mb-6">
             <BookOpen className="h-4 w-4" />
-            Zivowan Blog
+            Zigzel Blog
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Mental Health Resources & Insights
+            Design Inspiration & Creator Tips
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
-            Evidence-based articles, practical strategies, and professional
-            guidance to support your mental health journey.
+            Expert articles, design trends, and practical guidance to help
+            you build a successful print-on-demand business.
           </p>
         </div>
       </section>
@@ -104,8 +104,8 @@ export default function BlogPage() {
               Stay in the Loop
             </h2>
             <p className="mt-2 text-slate-300">
-              Get the latest mental health resources, worksheets, and
-              professional insights delivered to your inbox.
+              Get the latest design trends, POD tips, and creator
+              insights delivered to your inbox.
             </p>
             <form
               action="#"

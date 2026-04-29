@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   if (!seller) return { title: "Store Not Found" };
 
   return {
-    title: `${seller.storeName} | Zivowan`,
-    description: seller.bio || `Browse products by ${seller.storeName} on Zivowan.`,
+    title: `${seller.storeName} | Zigzel`,
+    description: seller.bio || `Browse products by ${seller.storeName} on Zigzel.`,
     openGraph: {
       title: seller.storeName,
       description: seller.bio || `Products by ${seller.storeName}`,

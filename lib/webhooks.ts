@@ -58,9 +58,9 @@ async function deliverWebhook(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Zivowan-Signature": `sha256=${signature}`,
-        "X-Zivowan-Event": event,
-        "X-Zivowan-Delivery": crypto.randomUUID(),
+        "X-Zigzel-Signature": `sha256=${signature}`,
+        "X-Zigzel-Event": event,
+        "X-Zigzel-Delivery": crypto.randomUUID(),
       },
       body,
       signal: controller.signal,

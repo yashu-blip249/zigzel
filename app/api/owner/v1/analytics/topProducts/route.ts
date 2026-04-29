@@ -15,12 +15,12 @@ export async function GET(request: NextRequest) {
         title: true,
         slug: true,
         price: true,
-        downloadCount: true,
+        salesCount: true,
         averageRating: true,
         reviewCount: true,
         _count: { select: { orderItems: true } },
       },
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
       take: limit,
     });
 
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
       price: p.price,
       sales: p._count.orderItems,
       revenue: p._count.orderItems * p.price,
-      downloads: p.downloadCount,
+      totalSales: p.salesCount,
       averageRating: p.averageRating,
       reviewCount: p.reviewCount,
     }));

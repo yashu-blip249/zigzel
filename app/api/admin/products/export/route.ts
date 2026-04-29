@@ -29,7 +29,7 @@ export async function GET() {
     return new Response(csvRows.join("\n"), {
       headers: {
         "Content-Type": "text/csv",
-        "Content-Disposition": `attachment; filename="zivowan-products-${new Date().toISOString().slice(0, 10)}.csv"`,
+        "Content-Disposition": `attachment; filename="zigzel-products-${new Date().toISOString().slice(0, 10)}.csv"`,
       },
     });
   } catch (error: unknown) {

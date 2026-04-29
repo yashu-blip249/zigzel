@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const { seller } = await requireSeller();
 
-    const [products, orderItems, downloads] = await Promise.all([
+    const [products, orderItems, salesAgg] = await Promise.all([
       db.product.findMany({
         where: { sellerId: seller.id },
         select: {
@@ -13,12 +13,12 @@ export async function GET() {
           title: true,
           slug: true,
           price: true,
-          downloadCount: true,
+          salesCount: true,
           averageRating: true,
           reviewCount: true,
           _count: { select: { orderItems: true } },
         },
-        orderBy: { downloadCount: "desc" },
+        orderBy: { salesCount: "desc" },
       }),
       db.orderItem.findMany({
         where: { product: { sellerId: seller.id } },
@@ -26,12 +26,12 @@ export async function GET() {
       }),
       db.product.aggregate({
         where: { sellerId: seller.id },
-        _sum: { downloadCount: true },
-      }),
+        _sum: { salesCount: true },
+      }) as Promise<{ _sum: { salesCount: number | null } }>,
     ]);
 
     const totalRevenue = orderItems.reduce((sum: number, item: { price: number; quantity: number }) => sum + item.price * item.quantity, 0);
-    const totalDownloads = downloads._sum.downloadCount ?? 0;
+    const totalProductSales = salesAgg._sum.salesCount ?? 0;
     const totalSales = orderItems.length;
 
     const topProducts = products.slice(0, 10).map((p: typeof products[number]) => ({
@@ -39,7 +39,7 @@ export async function GET() {
       title: p.title,
       slug: p.slug,
       price: p.price,
-      downloads: p.downloadCount,
+      totalSales: p.salesCount,
       sales: p._count.orderItems,
       revenue: p._count.orderItems * p.price,
       averageRating: p.averageRating,
@@ -48,7 +48,7 @@ export async function GET() {
 
     return Response.json({
       totalRevenue,
-      totalDownloads,
+      totalProductSales,
       totalSales,
       totalProducts: products.length,
       topProducts,

@@ -1,7 +1,7 @@
 export async function GET() {
   try {
     return Response.json({
-      storeName: "Zivowan",
+      storeName: "Zigzel",
       tagline: "Premium Health & Wellness Digital Products",
       logo: `${process.env.NEXT_PUBLIC_SITE_URL}/logo.png`,
       colors: {
@@ -20,7 +20,7 @@ export async function GET() {
       },
       currency: "USD",
       currencySymbol: "$",
-      supportEmail: "support@zivowan.com",
+      supportEmail: "support@zigzel.com",
       socialLinks: {
         twitter: process.env.TWITTER_URL || null,
         instagram: process.env.INSTAGRAM_URL || null,

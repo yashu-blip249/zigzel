@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Zivowan",
+  title: "Terms of Service | Zigzel",
 };
 
 export default function TermsOfServicePage() {
@@ -20,8 +20,8 @@ export default function TermsOfServicePage() {
 
       <div className="mx-auto max-w-4xl px-6 py-12">
         <p className="text-sm leading-relaxed text-slate-600">
-          Welcome to Zivowan. These Terms of Service govern your use of our
-          mental health digital marketplace. By accessing or using our platform,
+          Welcome to Zigzel. These Terms of Service govern your use of our
+          print-on-demand marketplace. By accessing or using our platform,
           you agree to be bound by these terms. If you do not agree, please do
           not use our services.
         </p>
@@ -31,7 +31,7 @@ export default function TermsOfServicePage() {
             1. Acceptance of Terms
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            By creating an account, browsing, or making a purchase on Zivowan,
+            By creating an account, browsing, or making a purchase on Zigzel,
             you confirm that you are at least 18 years of age and agree to
             comply with these Terms of Service, our Privacy Policy, and any
             additional guidelines posted on the platform. We reserve the right
@@ -60,16 +60,16 @@ export default function TermsOfServicePage() {
             3. Digital Products
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Zivowan is a marketplace for digital products related to mental
-            health and wellbeing, including but not limited to worksheets,
-            journals, guides, templates, courses, and digital tools.
+            Zigzel is a marketplace for print-on-demand products,
+            including but not limited to custom apparel, wall art, home decor,
+            accessories, stationery, and design templates.
           </p>
           <h3 className="mt-4 text-base font-medium text-slate-900">
             License
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Unless otherwise stated by the seller, all digital products
-            purchased on Zivowan are granted under a personal use license. This
+            Unless otherwise stated by the seller, all products
+            purchased on Zigzel are granted under a personal use license. This
             means you may use the product for your own personal, non-commercial
             purposes. You may not redistribute, resell, share, or sublicense
             the product without explicit written permission from the original
@@ -80,9 +80,9 @@ export default function TermsOfServicePage() {
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             While we require sellers to provide accurate descriptions and
-            previews, Zivowan does not independently verify every product
-            listing. Products on our platform are not a substitute for
-            professional mental health care, diagnosis, or treatment.
+            previews, Zigzel does not independently verify every product
+            listing. Products on our platform are sold as-is and buyers should
+            review product details carefully before purchasing.
           </p>
         </section>
 
@@ -91,8 +91,8 @@ export default function TermsOfServicePage() {
             4. Intellectual Property
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            All content on the Zivowan platform, including logos, branding, site
-            design, and software, is owned by Zivowan or its licensors and is
+            All content on the Zigzel platform, including logos, branding, site
+            design, and software, is owned by Zigzel or its licensors and is
             protected by intellectual property laws. Digital products sold
             through the marketplace remain the intellectual property of their
             respective creators. Purchasing a product grants you a license to
@@ -105,7 +105,7 @@ export default function TermsOfServicePage() {
             5. Seller Terms
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            If you sell products on Zivowan, you agree to the following:
+            If you sell products on Zigzel, you agree to the following:
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
             <li>
@@ -124,11 +124,11 @@ export default function TermsOfServicePage() {
               products.
             </li>
             <li>
-              Mental health-related products must include appropriate disclaimers
-              stating they are not a substitute for professional care.
+              Products must include accurate descriptions of materials,
+              print methods, and any relevant production details.
             </li>
             <li>
-              Zivowan reserves the right to remove listings that violate these
+              Zigzel reserves the right to remove listings that violate these
               terms or receive repeated complaints.
             </li>
           </ul>
@@ -162,11 +162,11 @@ export default function TermsOfServicePage() {
               with a person or entity.
             </li>
             <li>
-              List products that make unsubstantiated medical or therapeutic
-              claims.
+              List products that infringe on copyrights, trademarks, or
+              intellectual property rights.
             </li>
             <li>
-              Redistribute or resell purchased digital products without
+              Redistribute or resell purchased products without
               authorization.
             </li>
           </ul>
@@ -177,14 +177,14 @@ export default function TermsOfServicePage() {
             7. Limitation of Liability
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            To the maximum extent permitted by law, Zivowan and its officers,
+            To the maximum extent permitted by law, Zigzel and its officers,
             directors, employees, and agents shall not be liable for any
             indirect, incidental, special, consequential, or punitive damages
             arising from your use of the platform or any products purchased
             through it. Our total liability for any claim shall not exceed the
             amount you paid for the specific product or service giving rise to
-            the claim. Digital products on this platform are informational and
-            educational resources, not professional mental health services.
+            the claim. Products on this platform are creative and commercial
+            resources provided by independent sellers.
           </p>
         </section>
 
@@ -228,10 +228,10 @@ export default function TermsOfServicePage() {
           </p>
           <div className="mt-3 text-sm leading-relaxed text-slate-600">
             <p>
-              <strong>Email:</strong> legal@zivowan.com
+              <strong>Email:</strong> legal@zigzel.com
             </p>
             <p className="mt-1">
-              <strong>Address:</strong> Zivowan Inc., Legal Department
+              <strong>Address:</strong> Zigzel Inc., Legal Department
             </p>
           </div>
         </section>

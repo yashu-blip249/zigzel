@@ -33,7 +33,7 @@ export default async function AdminIntegrationsPage() {
         <CardHeader>
           <CardTitle>Owner API Key</CardTitle>
           <CardDescription>
-            Use this key to authenticate requests to the Zivowan API.
+            Use this key to authenticate requests to the Zigzel API.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -60,7 +60,7 @@ export default async function AdminIntegrationsPage() {
             <div>
               <CardTitle>Zapier</CardTitle>
               <CardDescription>
-                Connect Zivowan to 5,000+ apps with Zapier.
+                Connect Zigzel to 5,000+ apps with Zapier.
               </CardDescription>
             </div>
             <Badge variant="default">Available</Badge>
@@ -79,7 +79,7 @@ export default async function AdminIntegrationsPage() {
               </li>
               <li>
                 Copy the Zapier webhook URL and add it as a Webhook Endpoint in
-                Zivowan under{" "}
+                Zigzel under{" "}
                 <a
                   href="/admin/webhooks"
                   className="text-emerald-700 hover:underline"
@@ -133,7 +133,7 @@ export default async function AdminIntegrationsPage() {
               </li>
               <li>
                 Copy the Make webhook URL and add it as a Webhook Endpoint in
-                Zivowan under{" "}
+                Zigzel under{" "}
                 <a
                   href="/admin/webhooks"
                   className="text-emerald-700 hover:underline"

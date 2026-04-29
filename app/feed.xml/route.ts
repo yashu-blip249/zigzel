@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.com";
 
 function escapeXml(str: string): string {
   return str
@@ -44,9 +44,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Zivowan</title>
+    <title>Zigzel</title>
     <link>${siteUrl}</link>
-    <description>The Mental Health Marketplace — Therapy Worksheets, CBT Tools, Meditation Guides &amp; Professional Resources</description>
+    <description>The Print-on-Demand Marketplace — Design Templates, Mockups, Graphics &amp; Creative Resources</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />

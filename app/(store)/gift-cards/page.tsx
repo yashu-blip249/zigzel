@@ -121,9 +121,9 @@ export default function GiftCardsPage() {
                     </div>
                     <div className="flex items-center gap-2 mb-8">
                       <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center">
-                        <span className="text-sm font-bold">ZW</span>
+                        <span className="text-sm font-bold">ZG</span>
                       </div>
-                      <span className="font-semibold tracking-tight">Zivowan</span>
+                      <span className="font-semibold tracking-tight">Zigzel</span>
                     </div>
                     <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">Gift Card</p>
                     <p className="text-3xl font-bold gradient-text">
@@ -259,7 +259,7 @@ export default function GiftCardsPage() {
               </Button>
 
               <p className="text-center text-xs text-slate-400">
-                Gift cards are non-refundable and never expire. Can be redeemed for any product on Zivowan.
+                Gift cards are non-refundable and never expire. Can be redeemed for any product on Zigzel.
               </p>
             </div>
           </div>

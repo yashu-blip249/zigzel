@@ -7,7 +7,7 @@ import {
   Users,
   BadgeCheck,
   Download,
-  Stethoscope,
+  Palette,
   LayoutGrid,
   Package,
   Heart,
@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Zivowan — the mental health digital marketplace making therapy tools, worksheets, and professional resources accessible to everyone.",
+    "Learn about Zigzel — the print-on-demand marketplace connecting independent artists with customers who love custom products.",
 };
 
 const values = [
@@ -24,7 +24,7 @@ const values = [
     icon: Accessibility,
     title: "Accessibility",
     description:
-      "Mental health resources should be available to everyone, regardless of location or budget. We offer free and affordable tools alongside premium content.",
+      "Custom products should be available to everyone, regardless of location or budget. We offer affordable designs alongside premium collections.",
     color: "text-blue-500",
     bg: "bg-blue-500/10",
   },
@@ -32,7 +32,7 @@ const values = [
     icon: BadgeCheck,
     title: "Quality",
     description:
-      "Every resource on our platform is reviewed by licensed professionals. We maintain rigorous standards so therapists and individuals can trust what they find.",
+      "Every product on our platform is reviewed for quality and print readiness. We maintain rigorous standards so customers can trust what they order.",
     color: "text-amber-500",
     bg: "bg-amber-500/10",
   },
@@ -40,7 +40,7 @@ const values = [
     icon: Users,
     title: "Community",
     description:
-      "We bring together therapists, counselors, and wellness creators to share knowledge and support one another in improving mental health outcomes.",
+      "We bring together artists, designers, and creators to share inspiration and support one another in building successful POD businesses.",
     color: "text-violet-500",
     bg: "bg-violet-500/10",
   },
@@ -57,31 +57,31 @@ const values = [
 const stats = [
   { icon: Package, value: "30+", label: "Products" },
   { icon: Download, value: "50k+", label: "Downloads" },
-  { icon: Stethoscope, value: "4,800+", label: "Therapists" },
+  { icon: Palette, value: "4,800+", label: "Creators" },
   { icon: LayoutGrid, value: "10", label: "Categories" },
 ];
 
 const team = [
   {
-    name: "Dr. Sarah Mitchell",
-    role: "Co-Founder & Clinical Director",
+    name: "Sarah Mitchell",
+    role: "Co-Founder & Creative Director",
     initials: "SM",
     color: "bg-blue-600",
-    bio: "Licensed clinical psychologist with 15 years of experience specializing in CBT and digital therapeutics.",
+    bio: "Award-winning designer with 15 years of experience in print production and brand identity.",
   },
   {
     name: "James Okoro",
     role: "Co-Founder & CEO",
     initials: "JO",
     color: "bg-amber-600",
-    bio: "Former health-tech product lead who saw first-hand how difficult it was for therapists to find quality digital tools.",
+    bio: "Former e-commerce product lead who saw first-hand how difficult it was for independent artists to launch POD businesses.",
   },
   {
-    name: "Dr. Priya Sharma",
-    role: "Head of Content & Review",
+    name: "Priya Sharma",
+    role: "Head of Product & Quality",
     initials: "PS",
     color: "bg-violet-600",
-    bio: "Psychiatrist and published researcher ensuring every resource on the platform meets clinical standards.",
+    bio: "Print production expert ensuring every product on the platform meets quality and fulfillment standards.",
   },
 ];
 
@@ -102,13 +102,13 @@ export default function AboutPage() {
               Our Mission
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl mx-auto">
-              Making Mental Health Resources{" "}
-              <span className="gradient-text">Accessible to Everyone</span>
+              Custom Products from{" "}
+              <span className="gradient-text">Independent Artists</span>
             </h1>
             <p className="text-slate-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
-              Zivowan is a curated digital marketplace connecting mental health
-              professionals and individuals with the therapy tools, worksheets,
-              and resources they need — all in one place.
+              Zigzel is a curated print-on-demand marketplace connecting
+              independent artists and creators with customers who love unique,
+              custom-designed products — all in one place.
             </p>
           </div>
         </div>
@@ -119,17 +119,16 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="animate-fade-in-up max-w-3xl mx-auto text-center">
             <h2 className="text-lg font-bold text-slate-900 mb-4">
-              Why Zivowan Exists
+              Why Zigzel Exists
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Millions of people struggle with mental health challenges every
-              day, yet quality digital resources remain scattered, hard to find,
-              and often prohibitively expensive. Zivowan was built to change
-              that. We believe that by bringing together the best therapy
-              worksheets, CBT workbooks, meditation guides, and professional
-              tools into a single curated marketplace, we can help therapists
-              work more effectively and empower individuals on their mental
-              health journey.
+              Independent artists and designers create amazing work every day,
+              yet turning those designs into real products remains complicated
+              and expensive. Zigzel was built to change that. We believe
+              that by bringing together the best print-on-demand products,
+              custom designs, and creative tools into a single curated
+              marketplace, we can help artists monetize their work and connect
+              customers with unique, high-quality products.
             </p>
           </div>
         </div>
@@ -145,24 +144,23 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
                 <p>
-                  Zivowan was founded by a team of mental health professionals
-                  and technologists who saw a critical gap: therapists were
-                  spending hours creating worksheets from scratch, while
-                  individuals seeking self-help resources had no reliable way to
-                  find evidence-based tools.
+                  Zigzel was founded by a team of designers and technologists
+                  who saw a critical gap: talented artists were struggling to
+                  turn their designs into real products, while customers had no
+                  reliable way to find unique, high-quality POD items.
                 </p>
                 <p>
-                  What started as a small library of CBT worksheets shared among
-                  colleagues quickly grew into something bigger. Clinicians from
-                  around the world began contributing their best resources, and
-                  the demand for a centralized, quality-controlled platform
-                  became undeniable.
+                  What started as a small collection of custom designs shared
+                  among friends quickly grew into something bigger. Artists from
+                  around the world began contributing their best work, and the
+                  demand for a centralized, quality-controlled platform became
+                  undeniable.
                 </p>
                 <p>
-                  Today, Zivowan serves thousands of therapists and individuals
-                  across multiple countries. Every resource on our platform is
-                  reviewed by licensed professionals, ensuring that what you
-                  download is grounded in clinical best practices.
+                  Today, Zigzel serves thousands of creators and customers
+                  across multiple countries. Every product on our platform is
+                  reviewed for quality and print readiness, ensuring that what
+                  you order meets the highest standards.
                 </p>
               </div>
             </div>
@@ -172,12 +170,12 @@ export default function AboutPage() {
                   Our Promise
                 </p>
                 <p className="text-white text-lg font-semibold leading-snug">
-                  &ldquo;Every resource on Zivowan is reviewed by licensed
-                  clinicians so you can trust what you find.&rdquo;
+                  &ldquo;Every product on Zigzel is reviewed for quality
+                  so you can trust what you order.&rdquo;
                 </p>
                 <div className="mt-4 h-px w-16 bg-amber-500/40 mx-auto" />
                 <p className="text-slate-500 text-xs mt-3">
-                  Clinician-reviewed. Evidence-based. Always.
+                  Quality-reviewed. Artist-made. Always.
                 </p>
               </div>
             </div>
@@ -228,7 +226,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-lg font-bold text-white">
-              Zivowan by the Numbers
+              Zigzel by the Numbers
             </h2>
             <p className="text-sm text-slate-400 mt-1">
               Growing every day thanks to our community of creators and users.
@@ -303,9 +301,9 @@ export default function AboutPage() {
                 Share your expertise with the world
               </h2>
               <p className="text-sm text-slate-400 max-w-lg mx-auto">
-                Join 4,800+ mental health professionals selling therapy
-                worksheets, workbooks, and digital resources on Zivowan. Keep
-                80% of every sale — we handle payments and delivery.
+                Join 4,800+ independent artists selling custom designs,
+                print-on-demand products, and creative assets on Zigzel. Keep
+                80% of every sale — we handle payments and fulfillment.
               </p>
               <div className="mt-6">
                 <Link

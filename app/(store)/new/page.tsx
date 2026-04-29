@@ -5,7 +5,7 @@ import { Sparkles, PackagePlus } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "New Arrivals | Zivowan",
+  title: "New Arrivals | Zigzel",
   description: "Discover the latest health and wellness digital products just added to our marketplace.",
 };
 

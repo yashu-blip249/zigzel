@@ -5,7 +5,7 @@ import { Layers, ArrowRight, FolderOpen } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Collections | Zivowan",
+  title: "Collections | Zigzel",
   description: "Browse curated collections of premium health and wellness digital products.",
 };
 

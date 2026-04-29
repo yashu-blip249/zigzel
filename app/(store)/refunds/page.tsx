@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | Zivowan",
+  title: "Refund Policy | Zigzel",
 };
 
 export default function RefundPolicyPage() {
@@ -20,23 +20,22 @@ export default function RefundPolicyPage() {
 
       <div className="mx-auto max-w-4xl px-6 py-12">
         <p className="text-sm leading-relaxed text-slate-600">
-          At Zivowan, we want you to be completely satisfied with your
-          purchases. Because we sell digital products, our refund policy is
-          designed to be fair to both buyers and sellers. Please review the
+          At Zigzel, we want you to be completely satisfied with your
+          purchases. Because we sell print-on-demand products, our refund policy
+          is designed to be fair to both buyers and sellers. Please review the
           details below.
         </p>
 
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-900">
-            Digital Products
+            Print-on-Demand Products
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            All digital products purchased on Zivowan are eligible for a refund
-            within <strong>30 days</strong> of purchase if the product does not
-            match its description or fails to deliver the content as advertised.
-            Since digital products are delivered instantly and cannot be
-            &quot;returned,&quot; refunds are evaluated on a case-by-case basis
-            to ensure fairness.
+            All print-on-demand products purchased on Zigzel are eligible for
+            a refund within <strong>30 days</strong> of delivery if the product
+            does not match its description or arrives damaged or defective.
+            Since POD products are custom-made to order, refunds are evaluated
+            on a case-by-case basis to ensure fairness.
           </p>
         </section>
 
@@ -48,33 +47,32 @@ export default function RefundPolicyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
             <li>
               The product does not match the description, preview, or
-              screenshots provided on the listing page.
+              images provided on the listing page.
             </li>
             <li>
-              The product file is corrupted, incomplete, or cannot be
-              downloaded.
+              The product arrived damaged, defective, or with print quality
+              issues.
             </li>
             <li>
               You were charged multiple times for the same product due to a
               technical error.
             </li>
             <li>
-              The product contains significantly less content than what was
-              advertised.
+              The product is significantly different from what was advertised.
             </li>
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Refunds are <strong>not</strong> granted for:
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
-            <li>Change of mind after downloading the product.</li>
+            <li>Change of mind after receiving the product.</li>
             <li>
-              Dissatisfaction with the style, approach, or subjective quality of
-              the content.
+              Dissatisfaction with the style, color accuracy on your screen, or
+              subjective quality of the design.
             </li>
             <li>
-              Inability to use the product due to incompatible software or
-              devices on your end.
+              Sizing issues when accurate size guides were provided on the
+              product page.
             </li>
             <li>Purchases made more than 30 days ago.</li>
           </ul>
@@ -89,7 +87,7 @@ export default function RefundPolicyPage() {
           </p>
           <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-slate-600">
             <li>
-              Log in to your Zivowan account and navigate to your order history.
+              Log in to your Zigzel account and navigate to your order history.
             </li>
             <li>
               Select the product you would like to request a refund for and
@@ -106,7 +104,7 @@ export default function RefundPolicyPage() {
           </ol>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Alternatively, you can email us directly at{" "}
-            <strong>support@zivowan.com</strong> with your order number and
+            <strong>support@zigzel.com</strong> with your order number and
             reason for the refund.
           </p>
         </section>
@@ -128,7 +126,7 @@ export default function RefundPolicyPage() {
               <strong>PayPal:</strong> 3-5 business days.
             </li>
             <li>
-              <strong>Zivowan Wallet Credit:</strong> Instant upon approval.
+              <strong>Zigzel Wallet Credit:</strong> Instant upon approval.
             </li>
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -151,7 +149,7 @@ export default function RefundPolicyPage() {
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-900">Memberships</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            If you purchase a Zivowan membership or subscription plan, you are
+            If you purchase a Zigzel membership or subscription plan, you are
             eligible for a <strong>prorated refund within the first 7 days</strong>{" "}
             of your billing cycle. After 7 days, no refund will be issued for
             that billing period, but you may cancel your membership at any time
@@ -163,7 +161,7 @@ export default function RefundPolicyPage() {
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-900">Gift Cards</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Gift cards purchased on Zivowan are <strong>non-refundable once
+            Gift cards purchased on Zigzel are <strong>non-refundable once
             redeemed</strong>. Unredeemed gift cards may be refunded within 14
             days of purchase. Gift card balances cannot be converted to cash.
             If a product purchased with a gift card is refunded, the refund
@@ -180,10 +178,10 @@ export default function RefundPolicyPage() {
           </p>
           <div className="mt-3 text-sm leading-relaxed text-slate-600">
             <p>
-              <strong>Email:</strong> support@zivowan.com
+              <strong>Email:</strong> support@zigzel.com
             </p>
             <p className="mt-1">
-              <strong>Address:</strong> Zivowan Inc., Customer Support
+              <strong>Address:</strong> Zigzel Inc., Customer Support
             </p>
           </div>
         </section>

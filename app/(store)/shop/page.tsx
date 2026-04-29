@@ -8,8 +8,8 @@ import { ProductCard } from "@/components/product-card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shop | Zivowan",
-  description: "Browse our collection of premium health and wellness digital products.",
+  title: "Shop | Zigzel",
+  description: "Browse our collection of premium print-on-demand products.",
 };
 
 const ITEMS_PER_PAGE = 12;
@@ -88,7 +88,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const orderBy = (() => {
     switch (sort) {
       case "popular":
-        return { downloadCount: "desc" };
+        return { salesCount: "desc" };
       case "newest":
         return { createdAt: "desc" };
       case "price-asc":
@@ -140,8 +140,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   const collectionSchema = generateCollectionSchema(
     "Shop",
-    "Browse our collection of premium health and wellness digital products.",
-    `${process.env.NEXT_PUBLIC_SITE_URL || "https://zivowan.com"}/shop`
+    "Browse our collection of premium print-on-demand products.",
+    `${process.env.NEXT_PUBLIC_SITE_URL || "https://zigzel.com"}/shop`
   );
 
   return (

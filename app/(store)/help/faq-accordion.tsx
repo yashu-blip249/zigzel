@@ -43,7 +43,7 @@ const faqData: FaqCategory[] = [
   },
   {
     id: "digital-downloads",
-    title: "Digital Downloads",
+    title: "Custom Products",
     items: [
       {
         question: "How do I download my purchased products?",
@@ -61,25 +61,25 @@ const faqData: FaqCategory[] = [
           "No, your downloads do not expire. Once purchased, you have lifetime access to your products and can re-download them at any time from your account dashboard.",
       },
       {
-        question: "Can I use products with my clients?",
+        question: "Can I use products for my own store?",
         answer:
-          "Most products include a single-practitioner license for use with your own clients. Check each product's license terms for specifics. Some sellers offer extended licenses for sharing within group practices or organizations.",
+          "Most products include a single-user license for use in your own print-on-demand store. Check each product's license terms for specifics. Some sellers offer extended licenses for use across multiple storefronts or businesses.",
       },
     ],
   },
   {
     id: "selling",
-    title: "Selling on Zivowan",
+    title: "Selling on Zigzel",
     items: [
       {
         question: "How do I become a seller?",
         answer:
-          "Visit our Sell page and submit a seller application. We review applications within 2-3 business days to ensure all products meet our quality and ethical standards for mental health resources.",
+          "Visit our Sell page and submit a seller application. We review applications within 2-3 business days to ensure all products meet our quality and design standards for print-on-demand products.",
       },
       {
-        question: "What commission does Zivowan take?",
+        question: "What commission does Zigzel take?",
         answer:
-          "Zivowan takes a 15% commission on each sale, which covers payment processing, platform hosting, and marketplace exposure. Sellers keep 85% of every transaction with no hidden fees.",
+          "Zigzel takes a 15% commission on each sale, which covers payment processing, platform hosting, and marketplace exposure. Sellers keep 85% of every transaction with no hidden fees.",
       },
       {
         question: "How do payouts work?",
@@ -89,7 +89,7 @@ const faqData: FaqCategory[] = [
       {
         question: "What types of products can I sell?",
         answer:
-          "You can sell digital worksheets, therapy tools, psychoeducation materials, guided meditations, e-books, courses, and other mental health resources. All products are reviewed to ensure they meet professional and ethical standards.",
+          "You can sell custom apparel designs, wall art, home decor templates, accessories, stationery, and other print-on-demand products. All products are reviewed to ensure they meet quality and design standards.",
       },
     ],
   },

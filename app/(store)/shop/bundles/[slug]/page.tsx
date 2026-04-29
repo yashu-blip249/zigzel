@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: BundlePageProps): Promise<Met
   if (!bundle) return { title: "Bundle Not Found" };
 
   return {
-    title: bundle.metaTitle || `${bundle.title} | Zivowan`,
+    title: bundle.metaTitle || `${bundle.title} | Zigzel`,
     description: bundle.metaDescription || bundle.shortDescription,
     openGraph: {
       title: bundle.title,

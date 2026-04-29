@@ -26,7 +26,7 @@ const serverSchema = z.object({
 const clientSchema = z.object({
   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string().optional(),
   NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().optional(),
-  NEXT_PUBLIC_SITE_URL: z.string().default("https://zivowan.com"),
+  NEXT_PUBLIC_SITE_URL: z.string().default("https://zigzel.vercel.app"),
   NEXT_PUBLIC_GA_ID: z.string().optional(),
   NEXT_PUBLIC_GTM_ID: z.string().optional(),
   NEXT_PUBLIC_CRISP_ID: z.string().optional(),

@@ -3,7 +3,7 @@ import { formatPrice, formatDate, formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Plus, Package, Eye, Download, DollarSign } from "lucide-react";
+import { Plus, Package, Eye, ShoppingBag, DollarSign } from "lucide-react";
 import { AdminProductsFilter } from "./products-filter";
 import { DeleteProductButton } from "./delete-product-button";
 import { ProductImage } from "@/components/product-image";
@@ -55,7 +55,7 @@ export default async function AdminProductsPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Products</h1>
-          <p className="text-sm text-slate-500 mt-1">Manage your mental health resource catalog</p>
+          <p className="text-sm text-slate-500 mt-1">Manage your print-on-demand product catalog</p>
         </div>
         <Link href="/admin/products/new">
           <Button variant="accent" size="default">
@@ -108,7 +108,7 @@ export default async function AdminProductsPage({
               <th className="text-left p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Category</th>
               <th className="text-left p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Status</th>
               <th className="text-right p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Price</th>
-              <th className="text-center p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Downloads</th>
+              <th className="text-center p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Sales</th>
               <th className="text-left p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Date</th>
               <th className="text-right p-4 font-medium text-slate-500 text-xs uppercase tracking-wider">Actions</th>
             </tr>
@@ -147,7 +147,7 @@ export default async function AdminProductsPage({
                     )}
                   </td>
                   <td className="p-4 text-center">
-                    <span className="text-sm text-slate-600">{formatNumber(product.downloadCount)}</span>
+                    <span className="text-sm text-slate-600">{formatNumber(product.salesCount)}</span>
                   </td>
                   <td className="p-4">
                     <span className="text-sm text-slate-500">{formatDate(product.createdAt)}</span>

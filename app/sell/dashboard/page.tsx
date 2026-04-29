@@ -24,13 +24,13 @@ export default async function SellerDashboardPage() {
     db.product.count({ where: { sellerId: seller.id } }),
     db.product.findMany({
       where: { sellerId: seller.id },
-      orderBy: { downloadCount: "desc" },
+      orderBy: { salesCount: "desc" },
       take: 5,
       select: {
         id: true,
         title: true,
         price: true,
-        downloadCount: true,
+        salesCount: true,
         status: true,
       },
     }),
@@ -122,14 +122,14 @@ export default async function SellerDashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Top Products by Downloads</CardTitle>
+          <CardTitle>Top Products by Sales</CardTitle>
         </CardHeader>
         <CardContent>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-gray-500">
                 <th className="pb-3 font-medium">Product</th>
-                <th className="pb-3 font-medium text-center">Downloads</th>
+                <th className="pb-3 font-medium text-center">Sales</th>
                 <th className="pb-3 font-medium text-right">Price</th>
               </tr>
             </thead>
@@ -138,7 +138,7 @@ export default async function SellerDashboardPage() {
                 <tr key={product.id} className="border-b last:border-0">
                   <td className="py-3">{product.title}</td>
                   <td className="py-3 text-center">
-                    {formatNumber(product.downloadCount)}
+                    {formatNumber(product.salesCount)}
                   </td>
                   <td className="py-3 text-right">
                     {formatPrice(product.price)}
